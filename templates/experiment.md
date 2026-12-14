@@ -1,0 +1,42 @@
+# Experimento template
+
+Hypothesis-driven work to validate an assumption with real data. Two phases. Part 2 is added on top of Part 1; never rewrite Part 1. Output in Brazilian Portuguese.
+
+## Part 1: Backlog (short)
+
+Summary (Jira field): short phrase naming what is being tested.
+
+Description:
+
+```
+**Hipótese**: <Acreditamos que <mudança> resultará em <efeito> para <público>>
+
+**Pendências**: <open questions, or "Nenhuma">
+```
+
+If there are open questions, add the `pending` label.
+
+## Part 2: Elaboration (detailed)
+
+```
+## Hipótese
+Acreditamos que <mudança> resultará em <efeito> para <público>.
+
+## Métrica
+<o que será medido e como>
+
+## Critério de sucesso e de fracasso
+- Sucesso: <valor ou condição>
+- Fracasso: <valor ou condição>
+
+## Duração
+<período do experimento>
+
+## Decisão após o resultado
+<o que fazer se validar, o que fazer se refutar>
+
+## Pendências
+<open questions, or "Nenhuma">
+```
+
+Rules: success and failure criteria must be defined before the experiment starts.
