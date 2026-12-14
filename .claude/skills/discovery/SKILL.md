@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Runs the discovery phase of a new project: creates the Discovery Epic and its six Spikes from a short project description, consolidates open questions into a guide for the client interviewer, assists each research one Spike at a time and drafts the Lean Canvas. Use when starting a project, when the Jira project has no Discovery Epic yet, or when continuing a discovery in progress.
+description: Runs the discovery phase of a new project: creates the Discovery Epic and its research Spikes from a short project description, consolidates open questions into a guide for the client interviewer, assists each research one Spike at a time and drafts the Lean Canvas. Use when starting a project, when the Jira project has no Discovery Epic yet, or when continuing a discovery in progress.
 ---
 
 # Discovery
@@ -12,16 +12,17 @@ Invoke it with the project name and a short project description. Follow `rules/d
 Discovery has no local state. On every run read Jira (via `jira-sync`) and pick the phase:
 
 - No `Descoberta` Epic: phase 1.
-- Epic exists: phase 3 for the next Spike without an approved result comment. Phase 2 can happen at any point while Pendências need the client.
-- Spikes 1 to 5 all have a result comment: phase 4.
+- Epic exists: phase 3 for the next research Spike without an approved result comment. Phase 2 can happen at any point while Pendências need the client.
+- All research Spikes have a result comment: phase 4.
 - Epic Deployed: discovery is done, stop.
 
 ## Phase 1: Epic and Spikes
 
 1. Take the project name and description from the arguments. If either is missing, ask, one question at a time.
-2. Build the Discovery Epic as defined in `rules/discovery.md`, from the description only. What it does not say becomes Pendências and the `pending` label.
-3. Add the six default Spikes in Backlog, each with a short description from `templates/spike.md` Part 1.
-4. Run the self-check from `rules/gates.md`, then present and execute one plan (Epic plus Spikes) through `jira-sync`.
+2. Propose the Spike list: the default research Spikes plus project-specific ones derived from the description (criteria and limit in `rules/discovery.md`). Give one line of reason for each and cite the part of the description behind each specific one. Wait for the user's approval or adjustments before creating anything.
+3. Build the Discovery Epic as defined in `rules/discovery.md`, from the description only. What it does not say becomes Pendências and the `pending` label. The direct questions about the project and its users stay as Pendências of the Epic. Never create a Spike for a question someone can answer directly.
+4. Add the approved Spikes in Backlog, each with a short description from `templates/spike.md` Part 1.
+5. Run the self-check from `rules/gates.md`, then present and execute one plan (Epic plus Spikes) through `jira-sync`.
 
 ## Phase 2: Client questions (on demand)
 
@@ -30,9 +31,9 @@ Discovery has no local state. On every run read Jira (via `jira-sync`) and pick 
 3. When the filled guide is returned, extract the answers and show a summary for validation.
 4. Resolve the Pendências following `rules/elaboration.md`: diff, approval, and the `pending` label removed only after approval.
 
-## Phase 3: Spikes, one at a time
+## Phase 3: Research Spikes, one at a time
 
-Order: Entendimento do projeto, Usuários e necessidades, Mercado e concorrentes, Tecnologias e arquitetura, Restrições legais e de conformidade. Finish each Spike (approved result comment) before the next. A Spike waiting on client answers may be paused, and the next one started meanwhile, but never leave it forgotten: remind the user of it.
+Order: Mercado e concorrentes, Tecnologias e arquitetura, Restrições legais e de conformidade, Custos e viabilidade econômica, Métricas de sucesso, then the project-specific ones. Finish each Spike (approved result comment) before the next. A Spike waiting on an answer may be paused, and the next one started meanwhile, but never leave it forgotten: remind the user of it.
 
 1. Elaborate the Spike following `rules/elaboration.md` (Part 2 of `templates/spike.md`): question, time-box, expected result and the "bom o suficiente" criterion, all defined before researching.
 2. Research actively on the web and in the material provided, citing every source. Do not present unsourced claims as facts and do not decide conclusions alone.
@@ -40,6 +41,6 @@ Order: Entendimento do projeto, Usuários e necessidades, Mercado e concorrentes
 
 ## Phase 4: Lean Canvas
 
-1. Elaborate and run the Lean Canvas Spike like the others.
-2. Build the canvas from the result comments of Spikes 1 to 5, following `templates/lean-canvas.md`. A block with no source is "A definir".
+1. Start when all research Spikes have an approved result comment. Pendências of the Epic still open are written as "A definir" only if the user accepts it.
+2. Build the canvas from the result comments of the research Spikes and the answers to the Epic's Pendências, following `templates/lean-canvas.md`. A block with no source is "A definir".
 3. Post it via `jira-sync` as the final comment on the Discovery Epic, after approval. Moving the Epic to Deployed belongs to the team.

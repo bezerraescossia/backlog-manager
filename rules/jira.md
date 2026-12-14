@@ -45,7 +45,11 @@ Besides the issue type and, for child items, the `Parent` link, fill only these 
 - `Description` (acceptance criteria live inside the Description, written only during Elaboration)
 - `Labels`
 
-Do not fill Priority, estimate, assignee or any other field unless the user asks.
+Do not fill Priority, estimate, assignee or any other field unless the user asks. Jira may apply its own defaults (for example Priority Medium): that is not an agent action.
+
+The toolkit keeps everything in the Description. Project-specific custom fields (for example Resultados, Resultado da pesquisa, Restrições e riscos do teste, Métricas de proteção, Épico relacionado) are never filled. The project should hide them from the work types in use. If a work type still shows them, tell the user once and carry on without filling them.
+
+Labels must be available on every work type used, including Epic. Metadata may omit Labels for an Epic even when Jira accepts it, so verify after creating the first Epic.
 
 Comments are used only to record discovery results (see `rules/discovery.md`), on the Discovery Epic and its Spikes, in any status. A comment is a write like any other and needs a draft and explicit approval.
 

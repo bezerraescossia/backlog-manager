@@ -11,7 +11,7 @@ The procedure for every Jira operation in this toolkit. What is allowed is defin
 
 1. Confirm the project key was given by the user. If not, ask.
 2. Use only the Atlassian MCP. If it is not connected or not authenticated, tell the user and stop. Never fall back to scripts or a browser.
-3. Read the project metadata once per session: issue types, fields, statuses. Never assume names.
+3. Read the project metadata once per session: issue types, fields, statuses. Never assume names. If a work type has project-specific fields besides Description and Labels, do not fill them and tell the user once (see `rules/jira.md`).
 
 ## Tools (Atlassian MCP)
 
@@ -45,8 +45,8 @@ Every write follows the same loop: plan, approval, execute, verify.
 
 ## Operations
 
-- **Create**: set issue type, `Parent` (child items), Summary, Description and Labels only. Description follows the template of the type.
-- **Edit**: read the current item, show a before/after diff of only the fields that change, never touch other fields. Part 2 of a template is appended, Part 1 is never rewritten.
+- **Create**: set issue type, `Parent` (child items), Summary, Description and Labels only. Description follows the template of the type, written in markdown, which Jira converts correctly.
+- **Edit**: set labels through the `fields` list (`{"name":"Labels","value":[...]}`, the full list replaces the current one). `editJiraIssue` has no top-level labels input and silently ignores it. Read the current item, show a before/after diff of only the fields that change, never touch other fields. Part 2 of a template is appended, Part 1 is never rewritten.
 - **Transition**: a separate row with its own approval. Only Backlog to Elaboration for child items. Never move Epics or move items beyond Elaboration. Check for the `pending` label first and tell the user.
 - **Comment**: only discovery results (Spike result, Lean Canvas) on the Discovery Epic and its Spikes, following `templates/spike-result.md` and `templates/lean-canvas.md`.
 
