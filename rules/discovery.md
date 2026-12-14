@@ -15,7 +15,7 @@ Discovery stops at understanding. It does not specify detailed functional or non
 
 ## Spike or Pendência
 
-- A **Spike** is for what needs investigation with sources and a time-box: existing market solutions, technologies, licenses.
+- A **Spike** is for what needs investigation with sources: existing market solutions, technologies, licenses.
 - A **Pendência** is for what someone already knows and can answer directly: the problem, the users, how success is measured, who decides, who pays, which channels reach the users, known costs. Never create a Spike for it.
 - Direct questions about the project and its users are carried as Pendências by the Discovery Epic itself. Their answers feed the Lean Canvas blocks Problema, Segmentos de clientes, Solução and Métricas-chave.
 - The Lean Canvas is not a Spike: it is the result of the Epic, posted as its final comment.
@@ -60,7 +60,7 @@ Limits:
 
 Rules for all Spikes:
 - Propose the whole list, default and project-specific, with one line of reason for each, and get approval before creating anything. The user can remove, add or rename Spikes, including removing a default one that does not apply to the project.
-- Each Spike still needs a question, a time-box and an expected result, as in the template.
+- Each Spike still needs a question, a completion criterion and an expected result, as in the template.
 - Spikes are children of the Epic like any other child: short in Backlog, detailed in Elaboration.
 
 ## Client questions

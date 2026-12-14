@@ -22,7 +22,7 @@ Before showing any draft, check it against the gate that applies. Report which c
 - Story, Bug and Enabler: acceptance criteria follow the pattern in the template, EARS for behavior and Planguage only for measurable quality.
 - Every acceptance criterion (or, for Spike and Experimento, every completion or success criterion) is verifiable: one condition per line, a tester could answer pass or fail. Reject vague terms such as "rápido", "amigável", "intuitivo", "adequado", "robusto", "etc." Replace them with a measurable value or ask.
 - Non-functional requirements of the Epic are respected. A child item only restates them when it has a stricter value.
-- Type-specific content is complete: Bug has reproduction steps and expected vs. actual, Spike has a time-box, Experimento has success and failure criteria defined up front.
+- Type-specific content is complete: Bug has reproduction steps and expected vs. actual, Spike has a verifiable completion criterion, Experimento has success and failure criteria defined up front.
 
 ## Story size and INVEST
 
