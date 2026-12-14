@@ -1,10 +1,18 @@
 # Gates
 
-Read this file before writing or reviewing any item. Quality is checked at two gates that match the board: entering Backlog and moving to Elaboration. Ready for Implementation and beyond belong to the team.
+Read this file before writing or reviewing any item. Quality is checked at two gates that match the board: entering Backlog and finishing Elaboration. The user moves the cards between columns, and Ready for Implementation and beyond belong to the team.
 
 ## Self-check
 
 Before showing any draft, check it against the gate that applies. Report which checks failed instead of hiding them. A failed check is either fixed or recorded under Pendências with the `pending` label, never silently ignored.
+
+## Gate audit
+
+The user moves the cards, but the agent never assumes a card in a column passed its gate. Whenever it reads cards from Jira (at the start of any skill run, or when asked), it checks them against the gate of their column and reports problems, without changing anything:
+- Item in Elaboration that fails Gate 1: say what is missing.
+- Item in Ready for Implementation or beyond that fails Gate 2: list the failed checks.
+- Item with the `pending` label in Ready for Implementation or beyond: always a problem. A `pending` item must not leave Elaboration until its Pendências are resolved and the label is removed.
+Report each finding with the item key, the failed check and what would fix it. The decision to move the card back or leave it stays with the user.
 
 ## Gate 1: Backlog (all items)
 
@@ -18,7 +26,9 @@ Before showing any draft, check it against the gate that applies. Report which c
 
 ## Gate 2: Elaboration (child items)
 
-- The item has no `pending` label. If it does, tell the user before moving it.
+Checked when the agent finishes elaborating an item that the user moved to Elaboration, before telling the user it is ready for the team.
+
+- The item has no `pending` label. If it still has, say so: the item is not ready for the team.
 - Story, Bug and Enabler: acceptance criteria follow the pattern in the template, EARS for behavior and Planguage only for measurable quality.
 - Every acceptance criterion (or, for Spike and Experimento, every completion or success criterion) is verifiable: one condition per line, a tester could answer pass or fail. Reject vague terms such as "rápido", "amigável", "intuitivo", "adequado", "robusto", "etc." Replace them with a measurable value or ask.
 - Non-functional requirements of the Epic are respected. A child item only restates them when it has a stricter value.

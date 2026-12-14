@@ -42,4 +42,4 @@ Take the Epics in the order the user prefers. Do not start the next Epic until t
 
 ## After generating
 
-Report what was created with the Jira keys. Do not elaborate or move anything: the next step is the Elaboration stage.
+Report what was created with the Jira keys. Do not elaborate or move anything. The user moves the cards to Elaboration in Jira when they are ready, and the `elaboration` skill picks them up there.

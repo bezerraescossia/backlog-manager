@@ -9,7 +9,7 @@ Invoke it with the project name and a short project description. Follow `rules/d
 
 ## Where are we?
 
-Discovery has no local state. On every run read Jira (via `jira-sync`) and pick the phase:
+Discovery has no local state. On every run read Jira (via `jira-sync`), run the "Gate audit" from `rules/gates.md` on the Discovery Epic's Spikes and report any problem, then pick the phase:
 
 - No `Descoberta` Epic: phase 1.
 - Epic exists: phase 3 for the next research Spike without an approved result comment. Phase 2 can happen at any point while Pendências need the client.
@@ -35,8 +35,8 @@ Discovery has no local state. On every run read Jira (via `jira-sync`) and pick 
 
 Order: Mercado e concorrentes, Tecnologias e arquitetura, Restrições legais e de conformidade, Custos e viabilidade econômica, Métricas de sucesso, then the project-specific ones. Finish each Spike (approved result comment) before the next. A Spike waiting on an answer may be paused, and the next one started meanwhile, but never leave it forgotten: remind the user of it.
 
-1. Elaborate the Spike following `rules/elaboration.md` (Part 2 of `templates/spike.md`): question, expected result and the "bom o suficiente" criterion, all defined before researching.
-2. Research actively on the web and in the material provided, citing every source. Do not present unsourced claims as facts and do not decide conclusions alone.
+1. Elaboration of a Spike belongs to the `elaboration` skill, once the user moves the card to Elaboration. The question, expected result and the "bom o suficiente" criterion must be defined there before any research.
+2. Research only when the Spike is in Implementation and the user asks. Research actively on the web and in the material provided, citing every source. Do not present unsourced claims as facts and do not decide conclusions alone.
 3. Draft the result as a comment following `templates/spike-result.md`. The team reviews, corrects and decides. Post it via `jira-sync` only after approval.
 
 ## Phase 4: Lean Canvas

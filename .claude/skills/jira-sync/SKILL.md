@@ -1,6 +1,6 @@
 ---
 name: jira-sync
-description: Reads from and writes to Jira through the Atlassian MCP for the backlog toolkit: read projects and items, create Epics and child items, edit with a diff, transition status and post comments, always behind an approved plan. Use when any step needs to read the current backlog state from Jira or create, edit, move or comment on a Jira item.
+description: Reads from and writes to Jira through the Atlassian MCP for the backlog toolkit: read projects and items, create Epics and child items, edit with a diff and post comments, always behind an approved plan. It never changes a status. Use when any step needs to read the current backlog state from Jira or create, edit or comment on a Jira item.
 ---
 
 # Jira sync
@@ -16,9 +16,8 @@ The procedure for every Jira operation in this toolkit. What is allowed is defin
 ## Tools (Atlassian MCP)
 
 - Get the site `cloudId` once with `getAccessibleAtlassianResources` and reuse it, always passed as a top-level argument.
-- Direct tools: `searchJiraIssuesUsingJql`, `getJiraIssue`, `listJiraIssueComments` for reading, and `createJiraIssue`, `editJiraIssue`, `transitionJiraIssue`, `addOrEditJiraIssueComment` for writing.
-- Other operations go through `discover` (never guess an operation name), then `executeRead` for reads. Useful read operations: `listJiraProjects`, `listJiraProjectIssueTypesMetadata`, `getJiraIssueTypeMetaWithFields`, `listJiraStatuses`, `listJiraIssueTransitions`.
-- For a transition, list the issue's transitions first and match the target status, not the transition name.
+- Direct tools: `searchJiraIssuesUsingJql`, `getJiraIssue`, `listJiraIssueComments` for reading, and `createJiraIssue`, `editJiraIssue`, `addOrEditJiraIssueComment` for writing. Never use `transitionJiraIssue`: statuses are changed by the user in Jira.
+- Other operations go through `discover` (never guess an operation name), then `executeRead` for reads. Useful read operations: `listJiraProjects`, `listJiraProjectIssueTypesMetadata`, `getJiraIssueTypeMetaWithFields`, `listJiraStatuses`.
 
 ## Reading
 
@@ -37,8 +36,7 @@ Every write follows the same loop: plan, approval, execute, verify.
 |---|-----------|------|--------|---------|------------------|
 | 1 | Create | Epic | - | ... | Description, Labels |
 | 2 | Edit | Story | PROJ-3 | ... | before > after (diff) |
-| 3 | Transition | Story | PROJ-3 | ... | Backlog > Elaboration |
-| 4 | Comment | Spike | PROJ-5 | ... | text of the comment |
+| 3 | Comment | Spike | PROJ-5 | ... | text of the comment |
 
 4. Wait for explicit approval. The user may approve, adjust or remove rows. Approval covers only what was shown: any change to the plan needs a new approval.
 5. Execute in dependency order: Epic before its children, so the `Parent` exists.
@@ -47,7 +45,7 @@ Every write follows the same loop: plan, approval, execute, verify.
 
 - **Create**: set issue type, `Parent` (child items), Summary, Description and Labels only. Description follows the template of the type, written in markdown, which Jira converts correctly.
 - **Edit**: set labels through the `fields` list (`{"name":"Labels","value":[...]}`, the full list replaces the current one). `editJiraIssue` has no top-level labels input and silently ignores it. Read the current item, show a before/after diff of only the fields that change, never touch other fields. Part 2 of a template is appended, Part 1 is never rewritten.
-- **Transition**: a separate row with its own approval. Only Backlog to Elaboration for child items. Never move Epics or move items beyond Elaboration. Check for the `pending` label first and tell the user.
+- **Status**: never changed. If a step depends on a status change, tell the user to make it in Jira.
 - **Comment**: only discovery results (Spike result, Lean Canvas) on the Discovery Epic and its Spikes, following `templates/spike-result.md` and `templates/lean-canvas.md`.
 
 ## After writing

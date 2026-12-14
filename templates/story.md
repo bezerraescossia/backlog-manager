@@ -48,4 +48,4 @@ Include only for measurable quality requirements (performance, availability, etc
 Rules:
 - One criterion per line, each independently verifiable.
 - Use EARS for behavior. Use Planguage only when a number can be measured.
-- Do not move a Story with the `pending` label to Elaboration without telling the user.
+- A Story with the `pending` label that the user moved to Elaboration has its Pendências resolved before Part 2 is added.

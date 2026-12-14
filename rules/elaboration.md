@@ -9,16 +9,16 @@ Read this file when elaborating, splitting or clarifying existing items. Jira ru
 3. Update the item with the answers and show a diff before writing.
 4. When no open question remains, propose removing the `pending` label. Remove it only after approval.
 
-## Elaborating: Backlog to Elaboration
+## Elaborating: items in the Elaboration column
 
-Applies to child items only. Epics have no Elaboration.
+Applies to child items only, including the Spikes of the Discovery Epic. Epics have no Elaboration. The user moves cards to Elaboration in Jira, and the agent never changes a status.
 
-1. Read the current item from Jira and confirm it is in Backlog.
-2. If it has the `pending` label, resolve it first (see above) or tell the user before continuing.
+1. Read the current item from Jira and confirm it is in Elaboration. If it is in Backlog, tell the user to move it first.
+2. If it has the `pending` label, resolve it first (see above) or tell the user before continuing. A Spike or item waiting on the client may be paused.
 3. Add Part 2 of the item's template on top of the existing description. Never rewrite Part 1.
 4. Run the Gate 2 self-check from `rules/gates.md` and report any failure.
 5. Show the diff and ask for approval before writing the Description.
-6. Moving the item to the Elaboration status is a separate transition and needs its own approval. Never move it further.
+6. Tell the user the item is elaborated. The team moves it to Ready for Implementation when it sees fit. Never change its status.
 
 ## Splitting large items
 

@@ -4,18 +4,29 @@ Read this file before any read or write on Jira. Hard rules in `AGENTS.md` still
 
 ## Scope of responsibility
 
-This repo owns only the first two board columns:
+The agent's content work is concentrated in the first two board columns:
 
 | Column | Purpose | Content level |
 |--------|---------|---------------|
 | Backlog | High-level project roadmap | Epics (complete description, no Elaboration) and child items (short, objective description). No acceptance criteria on child items yet |
-| Elaboration | Items detailed and ready for hand-off | Full description per type (see `templates/`), with acceptance criteria in EARS and Planguage where applicable |
+| Elaboration | Items the user moved here, which the agent detailed | Full description per type (see `templates/`), with acceptance criteria in EARS and Planguage where applicable |
 
 Full board flow: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Deployed. Status names must match these exactly.
 
 - Acceptance criteria are created only in the Elaboration phase, never in Backlog.
-- Never move a child item beyond Elaboration. Ready for Implementation and the columns after it belong to the team. The agent never moves Epics (see Epics on the board).
+- A `pending` item must not move from Elaboration to Ready for Implementation. The user makes the move, and the agent points out any `pending` item that is there anyway (see "Gate audit" in `rules/gates.md`).
+- Never change the status of any item, Epic or child. All moves across the board are made by the user in the Jira interface: the user moves a card from Backlog to Elaboration when it is ready to be detailed, and the agent finds it there. Ready for Implementation and the columns after it belong to the team.
 - Never edit items that are outside these two columns unless the user explicitly asks. The only standing exception is posting discovery results as comments (see Fields), which is allowed on the Discovery Epic and its Spikes in any status.
+
+## Spikes on the board
+
+Spikes follow the normal flow, with the user moving the card at every step:
+- Backlog: only the main question (Part 1 of `templates/spike.md`).
+- Elaboration: the agent adds Part 2 (context, questions to answer, expected result, verifiable completion criterion). EARS and User Story do not apply to a Spike.
+- Ready for Implementation: the team's.
+- Implementation: when the user asks, the agent researches and drafts the result comment (`templates/spike-result.md`), posted after approval.
+- UAT: the team validates the result.
+- Deployed: the Spike is closed.
 
 ## Epics on the board
 
@@ -62,7 +73,7 @@ Comments are used only to record discovery results (see `rules/discovery.md`), o
 
 ## Labels
 
-- `pending`: the item has information that still needs clarification. Add it when something is unknown. Remove it (with approval) once resolved. Never move a `pending` item from Backlog to Elaboration without telling the user.
+- `pending`: the item has information that still needs clarification. Add it when something is unknown. Remove it (with approval) once resolved. When the user moves a `pending` item to Elaboration, its Pendências are resolved before Part 2 is added (see `rules/elaboration.md`).
 
 ## Descriptions in Backlog
 

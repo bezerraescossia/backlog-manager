@@ -1,17 +1,21 @@
 ---
 name: elaboration
-description: Elaborates one Backlog item at a time in Jira: adds Part 2 of its template with acceptance criteria in EARS and Planguage, resolves Pendências, proposes splitting items that are too big, and moves the item to the Elaboration status. Use when the user wants to detail, elaborate or split an existing Story, Bug, Enabler, Spike or Experimento, or to resolve its Pendências.
+description: Elaborates one item at a time in the Elaboration column of Jira: adds Part 2 of its template with acceptance criteria in EARS and Planguage (verifiable completion criteria for a Spike or Experimento), resolves Pendências and proposes splitting items that are too big. It never changes a status. Use when the user wants to detail, elaborate or split an existing Story, Bug, Enabler, Spike or Experimento, or to resolve its Pendências.
 ---
 
 # Elaboration
 
 Read `rules/elaboration.md` (the flows and splitting patterns) and `rules/gates.md` (Gate 2) first. Use the `jira-sync` skill for every Jira read or write, and read only the template of the type in use from `templates/`. Epics have no Elaboration: never elaborate them. Do not invent anything the Epic, the Spike results or the user did not say.
 
+## 0. Audit the board
+
+Before choosing an item, read from Jira the child items in Elaboration, Ready for Implementation and the later columns, and run the "Gate audit" from `rules/gates.md`. Report every problem found (for example a `pending` item in Ready for Implementation) before moving on. Report only: never change a status or an item because of the audit.
+
 ## 1. Choose the item
 
-- If the user names an item or an Epic, go straight to it. Otherwise list the Backlog items without the `pending` label, with a suggested order (following "Ordering the Backlog" in the `backlog` skill) and a one-line justification, and let the user choose. Leave the Spikes of the Discovery Epic to the `discovery` skill, which elaborates them.
+- If the user names an item, go straight to it. Otherwise search Jira for child items in the Elaboration status that do not have Part 2 yet, with a suggested order (following "Ordering the Backlog" in the `backlog` skill) and a one-line justification, and let the user choose. Items with `pending` are included: their Pendências come first. The Spikes of the Discovery Epic are elaborated here too.
 - Work on one item at a time. Finish it, or pause it, before taking another.
-- Read the item from Jira and confirm it is a child item in Backlog.
+- Read the item from Jira and confirm it is a child item in Elaboration. If it is in Backlog, tell the user to move it in Jira. Never move it yourself.
 
 ## 2. Gather context
 
@@ -34,7 +38,7 @@ Before writing the criteria, check whether the item fits in one sprint (Gate 2, 
 1. Draft Part 2 of the item's template on top of the existing description. Never rewrite Part 1.
 2. Run the Gate 2 self-check and report any failure. Fix it or record it as a Pendência.
 3. Show the before/after diff of the Description and wait for approval. Write it through `jira-sync`.
-4. If no Pendência blocks it, propose the transition to Elaboration as a separate plan row with its own approval. Never move the item further.
+4. Never change the status. Tell the user the item is elaborated, or that Pendências still block it.
 
 ## 6. Close the item
 
