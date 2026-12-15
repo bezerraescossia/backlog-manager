@@ -14,7 +14,7 @@ Discovery has no local state. On every run read Jira (via `jira-sync`), run the 
 - No `Descoberta` Epic: phase 1.
 - Epic exists: phase 3 for the next research Spike without an approved result comment. Phase 2 can happen at any point while Pendências need the client.
 - All research Spikes have a result comment: phase 4.
-- Epic Deployed: discovery is done, stop.
+- Epic Closed: discovery is done, stop.
 
 ## Phase 1: Epic and Spikes
 
@@ -43,4 +43,4 @@ Order: Mercado e concorrentes, Tecnologias e arquitetura, Restrições legais e 
 
 1. Start when all research Spikes have an approved result comment. Pendências of the Epic still open are written as "A definir" only if the user accepts it.
 2. Build the canvas from the result comments of the research Spikes and the answers to the Epic's Pendências, following `templates/lean-canvas.md`. A block with no source is "A definir".
-3. Post it via `jira-sync` as the final comment on the Discovery Epic, after approval. Moving the Epic to Deployed belongs to the team.
+3. Post it via `jira-sync` as the final comment on the Discovery Epic, after approval. Moving the Epic to Closed belongs to the team.

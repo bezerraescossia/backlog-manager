@@ -11,7 +11,7 @@ The agent's content work is concentrated in the first two board columns:
 | Backlog | High-level project roadmap | Epics (complete description, no Elaboration) and child items (short, objective description). No acceptance criteria on child items yet |
 | Elaboration | Items the user moved here, which the agent detailed | Full description per type (see `templates/`), with acceptance criteria in EARS and Planguage where applicable |
 
-Full board flow: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Deployed. Status names must match these exactly.
+Full board flow: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Closed. Status names must match these exactly.
 
 - Acceptance criteria are created only in the Elaboration phase, never in Backlog.
 - A `pending` item must not move from Elaboration to Ready for Implementation. The user makes the move, and the agent points out any `pending` item that is there anyway (see "Gate audit" in `rules/gates.md`).
@@ -26,7 +26,7 @@ Spikes follow the normal flow, with the user moving the card at every step:
 - Ready for Implementation: the team's.
 - Implementation: when the user asks, the agent researches and drafts the result comment (`templates/spike-result.md`), posted after approval.
 - UAT: the team validates the result.
-- Deployed: the Spike is closed.
+- Closed: the Spike is closed.
 
 ## Epics on the board
 

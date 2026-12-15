@@ -20,7 +20,7 @@ A skill `jira-sync` é o procedimento por trás de toda leitura e escrita no Jir
 
 ### Descoberta primeiro
 
-Todo projeto começa com um Épico `Descoberta`. Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que o Épico de Descoberta esteja em **Deployed**. Só o usuário pode dispensar essa regra, de forma explícita.
+Todo projeto começa com um Épico `Descoberta`. Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que o Épico de Descoberta esteja em **Closed**. Só o usuário pode dispensar essa regra, de forma explícita.
 
 A Descoberta tem duas partes:
 - **Spikes de pesquisa**, com fontes citadas: mercado e concorrentes, tecnologias e arquitetura, restrições legais e de conformidade, custos e viabilidade econômica, métricas de sucesso, e até três Spikes específicos do projeto derivados da descrição. O resultado de cada Spike é um comentário no próprio card, no formato de `templates/spike-result.md`.
@@ -34,7 +34,7 @@ O resultado final é o **Lean Canvas**, postado como comentário final do Épico
 
 ### Quadro e quem move os cards
 
-Fluxo do quadro: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Deployed.
+Fluxo do quadro: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Closed.
 
 **O agente nunca muda o status de um card.** Quem move é o usuário, na interface do Jira:
 1. A skill `backlog` cria os cards em Backlog, curtos: a Story tem a frase "Como... quero... para...", o Spike tem só a pergunta principal.

@@ -28,7 +28,7 @@ It is built from the short project description given at the start. Anything the 
 - **Objetivo**: understand the project and validate the problem, users, market, technology and constraints.
 - **Resultado esperado**: the project understood and a Lean Canvas posted.
 - **Escopo**: inside, the research Spikes and the Lean Canvas (the Epic's final comment); outside, detailed requirements and building the solution.
-- **Critério de conclusão**: all Spikes Deployed and the Lean Canvas comment posted.
+- **Critério de conclusão**: all Spikes Closed and the Lean Canvas comment posted.
 - **Omitted sections**: Hipótese, Requisitos funcionais and Requisitos não funcionais. Say explicitly that they are omitted and why.
 - **Premissas, Riscos, Partes interessadas**: filled from the description, otherwise Pendências.
 
@@ -81,7 +81,7 @@ The client has the information but never talks to the agent. A team member, the 
 
 ## Gate: discovery before everything else
 
-- No Epic other than `Descoberta`, and no child item of any other Epic, is created in Jira until the Discovery Epic has the status Deployed. Read the status from Jira, never assume it.
-- Concluding the Epic (moving it to Deployed) belongs to the team, which moves Epics as described in `rules/jira.md`. For the Discovery Epic, Deployed means all its Spikes are Deployed and the Lean Canvas comment has been posted. The agent never moves the Epic.
+- No Epic other than `Descoberta`, and no child item of any other Epic, is created in Jira until the Discovery Epic has the status Closed. Read the status from Jira, never assume it.
+- Concluding the Epic (moving it to Closed) belongs to the team, which moves Epics as described in `rules/jira.md`. For the Discovery Epic, Closed means all its Spikes are Closed and the Lean Canvas comment has been posted. The agent never moves the Epic.
 - While the gate is closed, the agent may discuss ideas and possible Epics in the conversation, but writes nothing about them to Jira.
 - Only the user can waive the gate, explicitly (for example: the project is already well known). The agent never waives it on its own. When waived, record that decision under Premissas in the first Epic created, since the Discovery Epic may never exist.

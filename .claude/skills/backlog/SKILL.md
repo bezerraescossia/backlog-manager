@@ -9,7 +9,7 @@ Follow `rules/gates.md` (Gate 1) and use the `jira-sync` skill for every Jira re
 
 ## Before starting
 
-1. Check the gate in `rules/discovery.md`: the `Descoberta` Epic must be Deployed in Jira, or the user must have waived the gate explicitly. Otherwise stop and say so.
+1. Check the gate in `rules/discovery.md`: the `Descoberta` Epic must be Closed in Jira, or the user must have waived the gate explicitly. Otherwise stop and say so.
 2. Read from Jira the Lean Canvas (final comment on the Discovery Epic) and the result comments of the Spikes. If the gate was waived and they do not exist, ask the user for the context instead.
 3. Read the existing Epics and child items, to avoid overlap and to resume where a previous run stopped.
 
