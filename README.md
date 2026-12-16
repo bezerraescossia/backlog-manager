@@ -26,21 +26,25 @@ flowchart TD
 
     IDE["Ideação<br/>Épico Ideação, Spikes de pesquisa<br/>e Lean Canvas"]
     POC["PoC<br/>Épico PoC, um Experimento<br/>por hipótese"]
-    DEV["Desenvolvimento<br/>Épicos por valor e itens filhos"]
 
-    ENT -->|"ideia nova"| IDE
+    subgraph DEV["Desenvolvimento: Épicos por valor e itens filhos"]
+        MVP["Produto novo: o primeiro Épico<br/>é o MVP"]
+        FEAT["Um Épico por feature,<br/>um de cada vez"]
+        MVP --> FEAT
+    end
+
+    ENT -->|"negócio incerto"| IDE
     ENT -->|"negócio claro,<br/>solução incerta"| POC
-    ENT -->|"solução clara ou<br/>produto estabelecido"| DEV
+    ENT -->|"negócio claro,<br/>solução clara,<br/>produto novo"| MVP
+    ENT -->|"negócio claro,<br/>solução clara,<br/>produto estabelecido,<br/>novas features"| FEAT
 
     IDE -->|"Épico em Closed"| PRX{"Próxima fase<br/>decide o usuário"}
     PRX -->|"risco técnico em aberto"| POC
-    PRX -->|"Desenvolvimento direto"| DEV
+    PRX -->|"Desenvolvimento direto"| MVP
 
-    POC -->|"Épicos em Closed"| GO{"Decisão registrada<br/>só o usuário decide"}
-    GO -->|"seguir"| DEV
+    POC -->|"Épico em Closed"| GO{"Decisão registrada<br/>só o usuário decide"}
+    GO -->|"seguir"| MVP
     GO -->|"não seguir ou<br/>mudar de rumo"| POC
-
-    DEV --> MVP["Primeiro Épico: MVP<br/>depois, um Épico por feature"]
 ```
 
 O agente propõe o ponto de entrada, a próxima fase e a decisão de seguir, mas só o usuário decide. Uma fase pulada de propósito é registrada em Premissas do primeiro Épico criado.
