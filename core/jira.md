@@ -40,7 +40,7 @@ Full board flow: Backlog > Elaboration > Ready for Implementation > Implementati
 - A dependency is a Jira issue link of type `Blocks` ("blocks" / "is blocked by"), created with `createJiraIssueLink`. In the call, `inwardIssue` is the blocker and `outwardIssue` is the blocked item. Use no other link type unless the user asks.
 - Link only real dependencies: the blocked item cannot start or be finished without the blocker. Links go between children of the same Epic or of different Epics. Never link an Epic to its own child (that is `Parent`), and never create a cycle.
 - Both items must exist, so create the items first and then the links, each link as its own row of the write plan ("Link | blocker > blocked"). Read the existing links first (`getJiraIssue` with view `evidence`, field `issuelinks`) to avoid duplicates.
-- The agent proposes the dependencies together with the child items, and the user approves each one. A link is never changed or removed without a new approval: removal is destructive.
+- The agent proposes the dependencies together with the child items, and the user approves each one. A link is never changed or removed without a new approval: removal is destructive. The Atlassian MCP has no operation to remove an issue link (only create and list). When a link must go, tell the user the link id and the item, ask them to delete it in the Jira interface, and re-read the item afterwards to confirm. Do not guess another operation.
 - The Description does not repeat the dependency. The Enabler field "Habilita" may stay as context.
 
 ## Fields
