@@ -20,7 +20,7 @@ The PoC phase validates the solution technically, before development. The Lean C
 
 ## Structure in Jira
 
-- One Epic per main hypothesis, named `PoC: <short name of what it validates>` (for example "PoC: Pipeline de dois agentes para gerar cenário a partir de texto"), created only when the Ideation Epic is Closed, an option was chosen and `solucoes.html` is `aprovado`. A project may have several. Propose the name with the draft and never reuse a bare `PoC`.
+- One Epic per main hypothesis, named `PoC: <short name of what it validates>` (for example "PoC: Fluxo em dois passos para gerar cenário a partir de texto"), created only when the Ideation Epic is Closed, an option was chosen and `solucoes.html` is `aprovado`. A project may have several. Propose the name with the draft and never reuse a bare `PoC`.
 - Each chosen option from the design is the hypothesis of one Epic. The Epic holds only three kinds of child: Experimentos, which are always vertical slices, and Spikes and Enablers, which support them. There is no other role: no main, premise or complementary Experimento.
 - Mark the order at the start of each Experimento's Summary with `(fatia N)`, N counting from 1 in the order of the chain. Spikes and Enablers are not marked. The marker is part of the title, no label or field is added. The Epic follows `core/templates/epic.md` with the exceptions below.
 - Each slice is an Experimento (`core/templates/experiment.md`), a direct child of the PoC Epic, and always runs end to end. An unknown that does not fit a slice is a Spike (research or learning) or an Enabler (something to build that the slices depend on, such as a tool or a contract), never an Experimento. Stories may appear only when a test needs them, and stay minimal.
