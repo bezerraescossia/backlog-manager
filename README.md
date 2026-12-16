@@ -13,14 +13,41 @@ O trabalho segue três fases, sempre nesta ordem, e o Jira apoia todas elas. Nem
 | Fase | O que acontece | Épico no Jira | Skill |
 |------|----------------|---------------|-------|
 | Ideação | Valida o negócio: entende o projeto e pesquisa o que o time precisa saber. Termina no Lean Canvas | `Ideação` | `ideation` |
-| PoC | Valida tecnicamente as hipóteses de solução, com experimentos de critérios definidos antes. Termina em uma decisão de seguir ou não | `PoC: <nome>` | `poc` |
+| PoC | Valida tecnicamente as hipóteses de solução, com experimentos de critérios definidos antes. Termina em uma decisão de seguir ou não | `PoC` | `poc` |
 | Desenvolvimento | Propõe o roadmap de Épicos por valor e os itens filhos, curtos | Épicos por valor | `roadmap` |
 
 A elaboração (detalhar o card na coluna Elaboration) e o acesso ao Jira não são fases: são regras compartilhadas em `core/` (`core/elaboration.md` e `core/jira.md`), usadas por todas as skills.
 
+### Fluxo entre as fases
+
+```mermaid
+flowchart TD
+    INI(["Projeto"]) --> ENT{"Ponto de entrada<br/>decide o usuário"}
+
+    IDE["Ideação<br/>Épico Ideação, Spikes de pesquisa<br/>e Lean Canvas"]
+    POC["PoC<br/>Épico PoC, um Experimento<br/>por hipótese"]
+    DEV["Desenvolvimento<br/>Épicos por valor e itens filhos"]
+
+    ENT -->|"ideia nova"| IDE
+    ENT -->|"negócio claro,<br/>solução incerta"| POC
+    ENT -->|"solução clara ou<br/>produto estabelecido"| DEV
+
+    IDE -->|"Épico em Closed"| PRX{"Próxima fase<br/>decide o usuário"}
+    PRX -->|"risco técnico em aberto"| POC
+    PRX -->|"Desenvolvimento direto"| DEV
+
+    POC -->|"Épicos em Closed"| GO{"Decisão registrada<br/>só o usuário decide"}
+    GO -->|"seguir"| DEV
+    GO -->|"não seguir ou<br/>mudar de rumo"| POC
+
+    DEV --> MVP["Primeiro Épico: MVP<br/>depois, um Épico por feature"]
+```
+
+O agente propõe o ponto de entrada, a próxima fase e a decisão de seguir, mas só o usuário decide. Uma fase pulada de propósito é registrada em Premissas do primeiro Épico criado.
+
 ### Uma fase de cada vez
 
-Um projeto novo começa, por padrão, com um Épico `Ideação` (projetos antigos têm um Épico `Descoberta`, que vale como Ideação). Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que ele esteja em **Closed**. Depois, o usuário decide a próxima fase, em uma seção "Próxima fase" do comentário do Lean Canvas: PoC ou Desenvolvimento direto. Os Épicos de PoC são nomeados `PoC: <nome>` (pode haver vários). Os Épicos de desenvolvimento só nascem quando as PoCs que o usuário quer seguir estão em **Closed**, com a decisão de aprovar registrada no comentário de resultado de cada uma, ou quando o usuário escolheu o Desenvolvimento direto. Pular fases é uma escolha prevista, registrada em Premissas do primeiro Épico criado. Dispensar um gate no meio de uma fase é exceção, só o usuário pode fazer, de forma explícita, e só o usuário decide seguir ou não: o agente apenas propõe. O fluxo entre fases está em `core/phase-gates.md`.
+Um projeto novo começa, por padrão, com um Épico `Ideação` (projetos antigos têm um Épico `Descoberta`, que vale como Ideação). Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que ele esteja em **Closed**. Depois, o usuário decide a próxima fase, em uma seção "Próxima fase" do comentário do Lean Canvas: PoC ou Desenvolvimento direto. Há um único Épico `PoC` por projeto, e as várias soluções candidatas são Experimentos dentro dele. Os Épicos de desenvolvimento só nascem quando o Épico `PoC` está em **Closed**, com a decisão de aprovar registrada no comentário de resultado (que traz um veredito por hipótese), ou quando o usuário escolheu o Desenvolvimento direto. Pular fases é uma escolha prevista, registrada em Premissas do primeiro Épico criado. Dispensar um gate no meio de uma fase é exceção, só o usuário pode fazer, de forma explícita, e só o usuário decide seguir ou não: o agente apenas propõe. O fluxo entre fases está em `core/phase-gates.md`.
 
 A Ideação tem duas partes:
 - **Spikes de pesquisa**, com fontes citadas: mercado e concorrentes, tecnologias e arquitetura, restrições legais e de conformidade. Não há Spikes específicos de cada projeto: o texto dos padrões é adaptado ao projeto. O resultado de cada Spike é um comentário no próprio card, no formato de `.claude/skills/ideation/references/spike-result.md`.
@@ -28,7 +55,7 @@ A Ideação tem duas partes:
 
 O resultado da Ideação é o **Lean Canvas**, postado como comentário final do Épico. Ele descreve o problema, os clientes e as capacidades, e é agnóstico ao "como": nenhuma ferramenta, arquitetura ou formato.
 
-A **PoC** trata as soluções candidatas como hipóteses. Cada uma vira um Experimento filho de um Épico `PoC: <nome>`, com métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
+A **PoC** trata as soluções candidatas como hipóteses. Cada uma vira um Experimento filho do Épico `PoC`, com métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
 
 ### Desenvolvimento: MVP e features futuras
 
@@ -36,11 +63,22 @@ O MVP é a menor entrega que valida a proposta de valor e costuma ser o primeiro
 
 ### Hierarquia
 
-Épico > item filho. Os tipos de item filho são Story, Bug, Enabler, Spike e Experimento, todos diretamente sob o Épico, ligados pelo campo `Parent`. Não existem outros níveis (Iniciativa, Task, Sub-task), a menos que o usuário peça. Os Épicos de desenvolvimento nascem dos blocos do Lean Canvas e da PoC aprovada, por resultado de valor para o usuário.
+Épico > item filho. Os tipos de item filho são Story, Bug, Enabler, Spike e Experimento, todos diretamente sob o Épico, ligados pelo campo `Parent`. Não existem outros níveis (Iniciativa, Task, Sub-task), a menos que o usuário peça. Os Épicos de desenvolvimento nascem dos blocos do Lean Canvas e da PoC aprovada (ou, sem eles, do contexto que o usuário informa), por resultado de valor para o usuário.
 
 ### Quadro e quem move os cards
 
 Fluxo do quadro: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Closed.
+
+```mermaid
+flowchart LR
+    BL["Backlog"] --> EL["Elaboration"] --> RD["Ready for<br/>Implementation"] --> IM["Implementation"] --> UA["UAT"] --> CL["Closed"]
+
+    AG1["Agente cria o card<br/>com a Parte 1 do template"] -.-> BL
+    AG2["Agente acrescenta a Parte 2:<br/>critérios de aceite e Pendências"] -.-> EL
+    PEN["Card com label pending não deve<br/>sair de Elaboration até resolver a Pendência"] -.-> RD
+```
+
+Setas cheias são movimentos de coluna, feitos só pelo usuário na interface do Jira. Setas pontilhadas são o que o agente faz em cada coluna, sem nunca mover o card.
 
 **O agente nunca muda o status de um card.** Quem move é o usuário, na interface do Jira:
 1. A skill da fase cria os cards em Backlog, curtos: a Story tem a frase "Como... quero... para...", o Spike tem só a pergunta principal.
@@ -75,7 +113,7 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 4. Nada é inventado: informação ausente vira pergunta ou Pendência.
 5. Trabalho em passos pequenos: propor, confirmar, seguir. Nunca um backlog inteiro de uma vez.
 6. O acesso ao Jira é só pelo MCP da Atlassian.
-7. As fases vêm em ordem: Ideação, PoC, Desenvolvimento.
+7. As fases vêm em ordem (Ideação, PoC, Desenvolvimento), e o usuário decide quais o projeto adota.
 8. O agente nunca muda o status de um card.
 9. Um item `pending` não vai de Elaboration para Ready for Implementation.
 10. O Lean Canvas é agnóstico ao "como", e a decisão de seguir ou não depois da PoC é do usuário.
@@ -89,8 +127,8 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 | Comando | Quando usar |
 |---------|-------------|
 | `/ideation <nome> <descrição curta>` | Começar um projeto, ou continuar uma Ideação em andamento |
-| `/poc` | Depois da Ideação, para propor hipóteses de solução, criar o Épico `PoC: <nome>` e registrar o resultado |
-| `/roadmap` | Depois da PoC aprovada, para criar Épicos de desenvolvimento e itens filhos |
+| `/poc` | Depois da Ideação (se a "Próxima fase" for PoC) ou como ponto de entrada, para propor hipóteses de solução, criar o Épico `PoC` e registrar o resultado |
+| `/roadmap` | Depois da PoC aprovada, com o Desenvolvimento direto escolhido, ou como ponto de entrada (por exemplo, produto estabelecido), para criar Épicos de desenvolvimento e itens filhos |
 
 Detalhar cards na coluna Elaboration, resolver Pendências e dividir itens grandes não tem skill própria: peça ao agente e ele segue `core/elaboration.md` a partir do Épico pai do card.
 
@@ -103,7 +141,7 @@ Em toda escrita o agente mostra um plano em tabela (operação, tipo, Épico pai
 ```
 AGENTS.md              regras invioláveis e mapa, sempre carregado pelo agente
 core/                  compartilhado entre as fases, lido sob demanda
-  phase-gates.md       fluxo entre fases, como detectar a fase, dispensa
+  phase-gates.md       fluxo entre fases, ponto de entrada, como detectar a fase, dispensa
   jira.md              campos, tipos, labels, quadro, MCP, plano e aprovação
   elaboration.md       elaborar cards, resolver Pendências
   drafts.md            buffer de rascunhos em projects/ antes do envio ao Jira
@@ -120,8 +158,8 @@ O `AGENTS.md` carrega o mínimo, e os demais arquivos são lidos só quando rele
 ## Convenções
 
 - **Idioma:** instruções, regras e skills em inglês. Conteúdo do backlog (títulos, descrições, critérios) em português do Brasil.
-- **Campos preenchidos no Jira:** Resumo, Descrição e Labels, além do tipo e do `Parent`. Campos personalizados específicos do projeto não são preenchidos pelo kit. Recomenda-se ocultá-los e manter tudo na Descrição. A label `pending` precisa estar disponível também no tipo Épico.
-- **Dependências:** são vínculos `Blocks` do Jira ("bloqueia" e "é bloqueado por"), criados depois dos itens, um por linha do plano e com aprovação de cada um. O agente aponta um item em andamento cujo bloqueador ainda não foi fechado.
+- **Campos preenchidos no Jira:** Resumo, Descrição e Labels, além do tipo, do `Parent` e dos vínculos de dependência. Campos personalizados específicos do projeto não são preenchidos pelo kit, com uma exceção: os que o Jira exige na criação (por exemplo, no Experimento, "Início do experimento" e "Épico relacionado"). Esses vão no plano de escrita, com o valor derivado do Épico quando possível (o link) ou informado pelo usuário, nunca inventado. Recomenda-se ocultar os demais e manter tudo na Descrição. A label `pending` precisa estar disponível também no tipo Épico.
+- **Dependências:** são vínculos `Blocks` do Jira ("bloqueia" e "é bloqueado por"), criados depois dos itens, um por linha do plano e com aprovação de cada um. O agente aponta um item em andamento cujo bloqueador ainda não foi fechado. A MCP da Atlassian não remove vínculos: quando um vínculo precisa sair, o agente indica qual e o usuário o apaga na interface do Jira.
 - **Prioridade:** o agente nunca preenche. Pode sugerir uma ordem em texto, e a decisão é do usuário.
 - **Parágrafos contínuos:** nos arquivos Markdown, cada parágrafo fica em uma única linha, sem quebras manuais.
 - **Alterando o kit:** uma regra vale em um único lugar. Ao mudar uma, procure por referências no `AGENTS.md`, nas skills e nos templates.

@@ -9,7 +9,7 @@ The phases are an ordered menu. A new project follows all three by default. The 
 | Phase | Epic in Jira | Children | Result | Skill | Exit gate |
 |-------|--------------|----------|--------|-------|-----------|
 | Ideation (validates the business) | `Ideação` | Spikes of research | Lean Canvas, final comment, agnostic to "how" | `ideation` | Epic Closed |
-| PoC (validates the solution technically) | `PoC: <nome>` | Experimentos (Spike for pure research) | Result comment with "Decisão registrada" | `poc` | Epic Closed and an approval recorded by the user |
+| PoC (validates the solution technically) | `PoC` | Experimentos (Spike for pure research) | Result comment with "Decisão registrada" | `poc` | Epic Closed and an approval recorded by the user |
 | Development | Epics by user value | Story, Enabler, Spike, Experimento, Bug | Deliveries | `roadmap` | Normal board |
 
 All phases use the same board columns (`core/jira.md`) and the same Elaboration step (`core/elaboration.md`).
@@ -27,8 +27,8 @@ The user decides it. The agent proposes and shows what it sees (open risks, what
 ## Gates
 
 1. Ideation adopted: nothing but the `Ideação` Epic is created until it is Closed.
-2. PoC adopted: PoC Epics are named `PoC: <short name of what it validates>`, one per solution or line of tests, and there may be several. Propose the name with the draft.
-3. Development Epics and their children are created only when the adopted earlier phases are done: Ideation Closed (if adopted) and, if PoC is adopted (by "Próxima fase" `PoC` or by the entry point), every PoC Epic the user chose to pursue Closed with "Decisão registrada" and an approval. A dropped PoC is recorded as "não seguir" and does not block. `Desenvolvimento direto` needs no PoC.
+2. PoC adopted: one Epic named `PoC` per project, created only after Ideation (if adopted). Each candidate solution is an Experimento inside it, so one Epic holds several lines of tests. A second PoC Epic is an exception the user decides.
+3. Development Epics and their children are created only when the adopted earlier phases are done: Ideation Closed (if adopted) and, if PoC is adopted (by "Próxima fase" `PoC` or by the entry point), the PoC Epic Closed with "Decisão registrada" and an approval (the decision may be per hypothesis; a dropped hypothesis is recorded as "não seguir" and does not block). `Desenvolvimento direto` needs no PoC.
 4. The agent proposes the go/no-go and the next phase. Only the user decides, and the agent never moves an Epic.
 5. An Epic `Descoberta` (older projects) counts as `Ideação`. Never rename it without being asked.
 
@@ -36,14 +36,14 @@ The user decides it. The agent proposes and shows what it sees (open risks, what
 
 Read the Epics from Jira and the recorded entry point:
 - Entry point at Development, or Ideation Closed with `Desenvolvimento direto`: Development.
-- Entry point at PoC (no Ideation): PoC until every PoC Epic is Closed with a decision, then Development.
+- Entry point at PoC (no Ideation): PoC until the PoC Epic is Closed with a decision, then Development.
 - No entry point and no Ideation Epic: ask where to start (proposal for a new project: Ideation).
 - Ideation not Closed: Ideation. Closed without "Próxima fase": stay and ask the user to decide it.
 - Ideation Closed with `PoC`, and no PoC Epic or one not Closed: PoC.
 - Every PoC Epic Closed with a decision and at least one approved: Development.
 - A PoC Epic Closed without a decision: stay in PoC and say what is missing. Only refusals: propose new hypotheses.
 
-For a request about one card, read its parent Epic: `Ideação` or `Descoberta` means `ideation`, a title starting with `PoC` means `poc`, any other Epic means `roadmap`. That skill points to `core/elaboration.md`.
+For a request about one card, read its parent Epic: `Ideação` or `Descoberta` means `ideation`, the Epic `PoC` means `poc`, any other Epic means `roadmap`. That skill points to `core/elaboration.md`.
 
 ## Waiver
 

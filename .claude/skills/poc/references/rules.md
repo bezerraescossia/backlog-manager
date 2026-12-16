@@ -8,7 +8,7 @@ The PoC phase validates the solution technically, before development. The Lean C
 
 ## Structure in Jira
 
-- One Epic per PoC, named `PoC: <short name of what it validates>` (for example "PoC: Pipeline de dois agentes para gerar cenário a partir de texto"), created only when the Ideation Epic is Closed. A project may have several. Propose the name with the draft and never reuse a bare `PoC`. It follows `core/templates/epic.md` with the exceptions below.
+- One Epic named `PoC` per project, created only when the Ideation Epic is Closed. Several candidate solutions live inside it, each as its own Experimento (with its supporting Spike or Enabler), and the result comment gives a verdict per hypothesis. It follows `core/templates/epic.md` with the exceptions below.
 - Each candidate solution is an Experimento (`core/templates/experiment.md`), a direct child of the PoC Epic. Use a Spike only for pure research with no test. Enablers and Stories may appear only when a test needs them, and stay minimal.
 
 ## PoC Epic content

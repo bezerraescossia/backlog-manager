@@ -1,6 +1,6 @@
 # PoC result template
 
-Posted as the final comment on the PoC Epic (`PoC: <nome>`) when its Experimentos are concluded. It is not part of the Description. Output in Brazilian Portuguese. A comment is a write: show the draft and get approval before posting. The decision itself belongs to the user and the team, never to the agent.
+Posted as the final comment on the PoC Epic (`PoC`) when its Experimentos are concluded. It is not part of the Description. Output in Brazilian Portuguese. A comment is a write: show the draft and get approval before posting. The decision itself belongs to the user and the team, never to the agent.
 
 ```
 ## Hipóteses testadas

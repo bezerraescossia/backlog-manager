@@ -22,7 +22,7 @@ Full board flow: Backlog > Elaboration > Ready for Implementation > Implementati
 
 - The user gives the Jira project key, in the session or as an argument. If it was not given, ask before doing anything.
 - Every write plan states the project key at the top.
-- Read the project metadata once per session before the first write: issue types, fields, statuses. Never assume names. If a work type has project-specific fields besides Description and Labels, do not fill them and tell the user once (for example Resultados, Resultado da pesquisa, Restrições e riscos do teste, Métricas de proteção, Épico relacionado).
+- Read the project metadata once per session before the first write: issue types, fields, statuses. Never assume names. If a work type has project-specific fields besides Description and Labels, do not fill them and tell the user once (for example Resultados, Resultado da pesquisa, Restrições e riscos do teste, Métricas de proteção). Exception: a field Jira requires on create (for example, on Experimento: "Início do experimento", a date, and "Épico relacionado", the URL of the parent Epic) must be filled or the create fails. Take the value from the Epic when it is derivable (its URL) and otherwise ask the user, never invent it (a start date is the user's). Show these values in the plan row. Fill only what Jira requires, and leave the rest with Jira's default text.
 
 ## Tools
 

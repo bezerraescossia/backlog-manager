@@ -12,7 +12,7 @@ Read `core/phase-gates.md` first (flow between phases and phase detection), the 
 Read the Epics from Jira and run the "Audit" from `core/phase-gates.md` and the "Gate audit" from `core/gates.md` on the PoC Epic's children. Then pick the step:
 
 - Ideation adopted and its Epic not Closed (and gate not waived): stop and point to the `ideation` skill. Ideation closed with "Próxima fase" `Desenvolvimento direto`: point to the `roadmap` skill unless the user asks for a PoC anyway. Project entering at PoC (no Ideation): ask the user for the problem and candidate solutions and record the entry point under Premissas of the PoC Epic.
-- No PoC Epic (title starting with `PoC`), or the user wants another PoC: step 1.
+- No `PoC` Epic: step 1. The Epic exists and is not Closed and the user wants another hypothesis: step 1 for the new hypothesis, adding its Experimento to the same Epic. The Epic is Closed: a new uncertainty goes to a Spike or Experimento in a development Epic, and a second PoC Epic only if the user decides.
 - A PoC Epic exists with Experimentos not yet concluded: step 3.
 - All Experimentos concluded and no result comment: step 4.
 - Every PoC Epic Closed with the decision recorded: the PoCs are done, point the user to the `roadmap` skill and stop.
@@ -25,7 +25,7 @@ Read the Epics from Jira and run the "Audit" from `core/phase-gates.md` and the 
 
 ## Step 2: Epic and Experimentos
 
-1. Build the `PoC: <nome>` Epic (propose the name) as in "PoC Epic content" in `references/rules.md`, with one Experimento per approved hypothesis (a Spike for pure research), each with Part 1 of its template in Backlog.
+1. Build the `PoC` Epic as in "PoC Epic content" in `references/rules.md`, with one Experimento per approved hypothesis (a Spike for pure research), each with Part 1 of its template in Backlog.
 2. Propose the dependencies between the children (`Blocks` links, see "Dependencies" in `core/jira.md`) and get approval for each.
 3. Run the self-check from `core/gates.md` (Gate 1), then present and execute one plan as in `core/jira.md`: the Epic and the children first, then one row per link.
 
