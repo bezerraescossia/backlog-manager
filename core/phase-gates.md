@@ -12,7 +12,7 @@ The phases are an ordered menu. A new project follows all three by default. The 
 | PoC (validates the solution technically) | `PoC: <nome>` | Experimentos as vertical slices, supported by Spikes and Enablers | Result comment with "Decisão registrada" | `poc` | Epic Closed and an approval recorded by the user |
 | Development | Epics by user value | Story, Enabler, Spike, Experimento, Bug | Deliveries | `roadmap` | Normal board |
 
-All phases use the same board columns (`core/jira.md`) and the same Elaboration step (`core/elaboration.md`).
+All phases use the same two board flows — one for the Epic, one for its child items (`core/jira.md`) — and the same Elaboration and Plan steps (`core/elaboration.md`, `core/plan.md`). Every Epic is created in Backlog with only its Description; its child items are proposed and created later, during the Epic's own Elaboration, not at the same time as the Epic (`core/elaboration.md`, "Epic elaboration"). An Epic created before this applied, with child items already in Backlog, is grandfathered (`core/jira.md`).
 
 ## Entry point
 

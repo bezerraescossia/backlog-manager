@@ -1,12 +1,25 @@
 # Elaboration
 
-Elaboration is a board column, not a phase. Any phase skill that finds cards in the Elaboration column (or is asked to detail a card or resolve its Pendências) follows this file. Rules in `core/jira.md` and `core/gates.md` apply, and every write needs a draft and explicit approval. Epics have no Elaboration: never elaborate them. Do not invent anything the Epic, the research results or the user did not say: a gap is a Pendência.
+Elaboration is a board column, not a phase. Any phase skill that finds an Epic or a child item in the Elaboration column (or is asked to detail a card or resolve its Pendências) follows this file. Rules in `core/jira.md` and `core/gates.md` apply, and every write needs a draft and explicit approval. Do not invent anything the Epic, the research results or the user did not say: a gap is a Pendência.
 
 The user moves cards to Elaboration in Jira. The agent never changes a status.
 
+Epic elaboration and child item elaboration are different kinds of work: an Epic's Elaboration proposes and creates its child items (below); a child item's Elaboration adds its acceptance criteria (steps 0 to 6). A child item's technical plan and Sub-tasks are added later, in Plan, not here (`core/plan.md`).
+
+## Epic elaboration
+
+When the user moves an Epic to Elaboration, or it already sits there with child items still missing or incomplete:
+
+1. Read the Epic and whatever already informs its child items for the phase in use: the Lean Canvas and research results (Ideation), the approved solution design and the agreed hypotheses and slices (PoC), or the Lean Canvas and PoC result (Development). Follow the phase skill's own rules for what each child item should be.
+2. Propose the child items for this round, each with its type and a one-line purpose. Work one logical batch at a time (Hard Rule 5): the Epic's full set of child items may be proposed and created across several rounds while it stays in Elaboration.
+3. Run the Gate 1 self-check (`core/gates.md`) on each proposed child item, then present and execute one write plan (`core/jira.md`): the child items, each with the Epic as `Parent`, then one row per dependency link.
+4. Report what was created. The user decides when the proposed set is enough and moves the Epic to Implementation; that move means the plan is approved. A child item discovered later can still be proposed and created directly, without moving the Epic back to Elaboration.
+
+The rest of this file is child item elaboration: adding acceptance criteria to a Story, Bug, Enabler, Spike or Experimento.
+
 ## 0. Audit the board
 
-Before choosing an item, read from Jira the child items in Elaboration, Ready for Implementation and the later columns, and run the "Gate audit" from `core/gates.md`. Report every problem found (for example a `pending` item in Ready for Implementation) before moving on. Report only: never change a status or an item because of the audit.
+Before choosing an item, read from Jira the child items in Elaboration, Plan, Ready for Implementation and the later columns, and the Epics in Elaboration and beyond, and run the "Gate audit" from `core/gates.md`. Report every problem found (for example a `pending` item in Plan, or a child item ahead of its Epic's own planning) before moving on. Report only: never change a status or an item because of the audit.
 
 ## 1. Choose the item
 
@@ -42,7 +55,7 @@ Before writing the criteria, check whether a Story fits in one sprint (Gate 2, I
 1. Draft Part 2 of the item's template (`core/templates/<type>.md`) on top of the existing description. Never rewrite Part 1.
 2. Run the Gate 2 self-check from `core/gates.md` and report any failure. Fix it or record it as a Pendência.
 3. Show the before/after diff of the Description and wait for approval. Write it as in `core/jira.md`.
-4. Tell the user the item is elaborated, or that Pendências still block it. The team moves it to Ready for Implementation. Never change its status.
+4. Tell the user the item is elaborated, or that Pendências still block it. The user moves it to Plan next (`core/plan.md`). Never change its status.
 
 ## 6. Close the item
 

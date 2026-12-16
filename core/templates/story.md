@@ -1,6 +1,6 @@
 # Story template
 
-A Story goes through two phases. Part 2 is added on top of Part 1; never rewrite Part 1. Output in Brazilian Portuguese.
+A Story goes through three phases. Each part is added on top of the previous one; never rewrite an earlier part. Output in Brazilian Portuguese.
 
 ## Part 1: Backlog (short)
 
@@ -49,3 +49,7 @@ Rules:
 - One criterion per line, each independently verifiable.
 - Use EARS for behavior. Use Planguage only when a number can be measured.
 - A Story with the `pending` label that the user moved to Elaboration has its Pendências resolved before Part 2 is added.
+
+## Part 3: Plan (technical)
+
+Added when the Story enters Plan, following `core/plan.md`'s Part 3 template. Never rewrite Parts 1 or 2.

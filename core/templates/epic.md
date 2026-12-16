@@ -1,6 +1,6 @@
 # Epic template
 
-Used for the Jira `Description` of an Epic. An Epic has no Elaboration phase, so the description must be complete from the start, while still being objective: each section is short and details belong to the child items. Output in Brazilian Portuguese. Never fill a section with invented content: if unknown, write the gap under Pendências and add the `pending` label.
+Used for the Jira `Description` of an Epic. This Description must be complete from the start, while still being objective: each section is short and details belong to the child items. Child items are not part of this template: they are proposed and created later, during the Epic's own Elaboration (`core/elaboration.md`, "Epic elaboration"), not at the same time as the Epic. Output in Brazilian Portuguese. Never fill a section with invented content: if unknown, write the gap under Pendências and add the `pending` label.
 
 Summary (Jira field): short noun phrase naming the deliverable.
 

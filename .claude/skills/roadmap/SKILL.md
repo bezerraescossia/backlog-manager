@@ -5,7 +5,7 @@ description: Generates the development roadmap in Jira from the Lean Canvas and 
 
 # Roadmap
 
-Read `core/phase-gates.md` first (flow between phases and phase detection), `core/gates.md` (Gate 1) and `core/jira.md` before any Jira read or write. Read only the templates in use from `core/templates/`. Everything created here is in Backlog: detail belongs to `core/elaboration.md`. Do not invent anything the Lean Canvas, the PoC result or the user did not say. When there is no Lean Canvas or PoC (established product or skipped phase), the source is what the user provides (the problem, who benefits, what already exists), asked one question at a time: gaps become Pendências and the `pending` label.
+Read `core/phase-gates.md` first (flow between phases and phase detection), `core/gates.md` (Gate 1) and `core/jira.md` before any Jira read or write. Read only the templates in use from `core/templates/`. Epics are created in Backlog with only their Description; their child items are proposed later, during the Epic's own Elaboration (`core/elaboration.md`), detailed further in Plan (`core/plan.md`). Do not invent anything the Lean Canvas, the PoC result or the user did not say. When there is no Lean Canvas or PoC (established product or skipped phase), the source is what the user provides (the problem, who benefits, what already exists), asked one question at a time: gaps become Pendências and the `pending` label.
 
 ## Before starting
 
@@ -20,9 +20,9 @@ Read `core/phase-gates.md` first (flow between phases and phase detection), `cor
 3. After the list is approved, create the Epics in Backlog following `core/templates/epic.md`. Each Epic cites its source canvas blocks (or the user's context) under "Contexto e problema". Requisitos não funcionais come from the research and PoC results (technology, constraints). What is unknown goes to Pendências.
 4. Run the Gate 1 self-check for Epics before presenting the plan. Create the Epics in one plan, since they are one logical unit.
 
-## Step 2: Child items, one Epic at a time
+## Step 2: Child items, one Epic at a time (Epic elaboration)
 
-Take the Epics in the order the user prefers. Do not start the next Epic until the current one's items are created or the user postpones it. When the PoC was skipped, turn the open technical questions (the Lean Canvas Pendências, or what the user flagged) into Spikes or Experimentos at the start of the first Epic, instead of ignoring them.
+Follow `core/elaboration.md`, "Epic elaboration", for each Epic the user moves to Elaboration. Take the Epics the user moved to Elaboration, in the order preferred. Do not start the next Epic until the current one's items are created or the user postpones it. When the PoC was skipped, turn the open technical questions (the Lean Canvas Pendências, or what the user flagged) into Spikes or Experimentos at the start of the first Epic, instead of ignoring them.
 
 1. Propose the child items of the Epic, each with its type and a one-line purpose. Allowed types, and when to use them:
    - **Story**: a user-visible capability.
@@ -33,11 +33,11 @@ Take the Epics in the order the user prefers. Do not start the next Epic until t
 2. Each item must contribute to the Epic's objective and must not overlap with another item or Epic. Search Jira before proposing.
 3. Discuss the list with the user, then draft each item's Part 1, saved as `backlog-<epic>.md` (`core/drafts.md`), from its template: short, objective, no acceptance criteria, no solution design.
 4. Propose the dependencies of the items, including those on items of other Epics (`Blocks` links, see "Dependencies" in `core/jira.md`), and get approval for each.
-5. Run the Gate 1 self-check, then present and execute one plan (the Epic's items, each with its `Parent`, then one row per link).
+5. Run the Gate 1 self-check, then present and execute one plan (the Epic's items, each with its `Parent`, then one row per link). The set may be proposed and created across more than one round (Hard Rule 5); the user decides when it is complete and moves the Epic to Implementation. A child item discovered later can still be added directly, without moving the Epic back.
 
-## Step 3: Cards in Elaboration
+## Step 3: Cards in Elaboration and Plan
 
-When the user moves development cards to Elaboration, or asks to detail one or resolve its Pendências, follow `core/elaboration.md`. If an item is too big, `references/splitting.md` has the splitting rules and patterns.
+When the user moves a development card to Elaboration, or asks to detail one or resolve its Pendências, follow `core/elaboration.md`. When the user moves it to Plan, follow `core/plan.md`. If an item is too big, `references/splitting.md` has the splitting rules and patterns.
 
 ## Ordering the Backlog
 

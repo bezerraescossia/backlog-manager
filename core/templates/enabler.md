@@ -1,6 +1,6 @@
 # Enabler template
 
-Technical work that enables other items (architecture, infrastructure, tooling, tech debt). Two phases. Part 2 is added on top of Part 1; never rewrite Part 1. Output in Brazilian Portuguese.
+Technical work that enables other items (architecture, infrastructure, tooling, tech debt). Three phases. Each part is added on top of the previous one; never rewrite an earlier part. Output in Brazilian Portuguese.
 
 ## Part 1: Backlog (short)
 
@@ -38,3 +38,7 @@ Only for measurable requirements. Same fields as story.md.
 ## Pendências
 <open questions, or "Nenhuma">
 ```
+
+## Part 3: Plan (technical)
+
+Added when the Enabler enters Plan, following `core/plan.md`'s Part 3 template. Never rewrite Parts 1 or 2.

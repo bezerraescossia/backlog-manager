@@ -4,19 +4,35 @@ Read this file before any read or write on Jira. It holds what is allowed and th
 
 ## Board and scope
 
-| Column | Purpose | Content level |
-|--------|---------|---------------|
-| Backlog | High-level items of the current phase | Epics (complete description, no Elaboration) and child items (short, objective). No acceptance criteria on child items yet |
-| Elaboration | Items the user moved here, which the agent detailed | Full description per type (`core/templates/`), with acceptance criteria in EARS and Planguage where applicable |
+Epics and child items follow different column flows. Status names must match these exactly.
 
-Full board flow: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Closed. Status names must match these exactly. The same flow applies to every phase (see `core/phase-gates.md`).
+**Epic**: Backlog > Elaboration > Implementation > Closed.
 
-- Acceptance criteria are created only in Elaboration, never in Backlog.
-- A `pending` item must not move from Elaboration to Ready for Implementation. The user makes the move, and the agent points out any `pending` item that is there anyway (Gate audit in `core/gates.md`).
+| Column | Purpose |
+|--------|---------|
+| Backlog | The agent creates the Epic here, with its complete Description (`core/templates/epic.md`). No child items yet. |
+| Elaboration | The user moved the Epic here to plan it. The agent proposes and creates its child items, in Backlog, one logical unit at a time (`core/elaboration.md`, "Epic elaboration"). |
+| Implementation | The user moved the Epic here: the proposed set of child items is approved and work is underway. A child item discovered later can still be added directly, with the normal write approval; this never requires moving the Epic back. |
+| Closed | The Epic is done. Its phase result, when the phase has one, is posted as a comment (see Comments). |
+
+**Child item** (Story, Bug, Enabler, Spike, Experimento): Backlog > Elaboration > Plan > Ready for Implementation > Implementation > UAT > Closed.
+
+| Column | Purpose |
+|--------|---------|
+| Backlog | The agent creates the item here, short and objective (Part 1 of its template). No acceptance criteria, no technical plan yet. |
+| Elaboration | The user moved the item here. The agent adds Part 2: acceptance criteria in EARS and Planguage where applicable (`core/elaboration.md`). |
+| Plan | The user moved the item here. The agent adds Part 3: a technical plan and its breakdown into Sub-tasks (`core/plan.md`). |
+| Ready for Implementation | The plan was validated by the user moving the item here. From this point on the column belongs to the team. |
+| Implementation | The team works the Sub-tasks. Research (Spike) or the experiment (Experimento) is done here, when the user asks, and the result is drafted as a comment, posted after approval. |
+| UAT | The team validates the result. |
+| Closed | Done. |
+
+- Acceptance criteria are created only in Elaboration, never in Backlog. A technical plan and Sub-tasks are created only in Plan, never before.
+- A `pending` item must not leave Elaboration (not even to Plan) until its Pendências are resolved. The user makes the move, and the agent points out any `pending` item that left Elaboration anyway (Gate audit in `core/gates.md`).
 - Never change the status of any item, Epic or child. All moves are made by the user in Jira. Ready for Implementation and the columns after it belong to the team. Never use `transitionJiraIssue`.
-- Never edit items outside Backlog and Elaboration unless the user explicitly asks. The standing exception is posting result comments (see Comments).
-- Epics: the agent only creates them, in Backlog, and never moves or elaborates them. Their description is complete from the start.
-- Spikes and Experimentos follow the normal flow, with the user moving the card at every step. Research (Spike) or the experiment is done with the card in Implementation, when the user asks, and the result is drafted as a comment, posted after approval. UAT: the team validates the result. Closed: done.
+- Never edit an Epic outside Backlog and Elaboration, or a child item outside Backlog, Elaboration and Plan, unless the user explicitly asks. The standing exception is posting result comments (see Comments).
+- An Epic created before this flow existed, with child items already in Backlog without the Epic ever having gone through its own Elaboration, is grandfathered: treat its planning as already approved and never migrate it retroactively.
+- Spikes and Experimentos follow the normal child flow, with the user moving the card at every step. UAT: the team validates the result. Closed: done.
 
 ## Project
 
@@ -32,8 +48,8 @@ Full board flow: Backlog > Elaboration > Ready for Implementation > Implementati
 
 ## Hierarchy and linking
 
-- Issue types: Epic, and as its direct children Story, Bug, Enabler, Spike and Experimento. Every child is linked to its Epic through `Parent`. No deeper levels.
-- Child items: short description in Backlog, detail added in Elaboration. Epics follow `core/templates/epic.md` in full, each section short.
+- Issue types: Epic, and as its direct children Story, Bug, Enabler, Spike and Experimento, each linked to its Epic through `Parent`. A child item's Sub-tasks (native Jira type) are its own direct children, created only in Plan (`core/plan.md`), with the item as their `Parent`. No deeper levels.
+- Child items: short description in Backlog, detail added in Elaboration, technical plan and Sub-tasks added in Plan. Epics follow `core/templates/epic.md` in full, each section short.
 
 ## Dependencies
 
@@ -77,7 +93,7 @@ Read the item (and its children, status and labels) from Jira every time it matt
 | 4 | Attach | Epic | - | PROJ-7 | file name |
 
 4. Wait for explicit approval, row by row. The user may approve, adjust or remove rows. Approval covers only the rows shown and approved: a row that was not explicitly approved is not executed, and approval is never inferred from an instruction about a local file or from the approval of another row. Any change to the plan needs a new approval.
-5. Execute in dependency order: Epic before its children, so the `Parent` exists.
+5. Execute in dependency order: Epic before its children, and a child item before its Sub-tasks, so the `Parent` exists.
 
 ### Operations
 

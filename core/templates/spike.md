@@ -1,6 +1,6 @@
 # Spike template
 
-Investigation to answer a question. Its output is knowledge, not a feature. Two phases. Part 2 is added on top of Part 1; never rewrite Part 1. Output in Brazilian Portuguese.
+Investigation to answer a question. Its output is knowledge, not a feature. Three phases. Each part is added on top of the previous one; never rewrite an earlier part. Output in Brazilian Portuguese.
 
 ## Part 1: Backlog (short)
 
@@ -36,3 +36,7 @@ O spike termina quando <condição verificável>.
 ```
 
 Rules: a Spike never promises an implementation. It is bounded by its question and a verifiable completion criterion, not by a time-box.
+
+## Part 3: Plan (technical)
+
+Added when the Spike enters Plan, following `core/plan.md`'s Part 3 template: the research approach, broken into Sub-tasks (for example, one per source or method). Never rewrite Parts 1 or 2.
