@@ -8,41 +8,47 @@ Para o time que monta e mantém backlogs com o agente. Quem só precisa usar o k
 
 ## Metodologia
 
-O trabalho segue três etapas, sempre nesta ordem, e o Jira apoia todas elas:
+O trabalho segue três fases, sempre nesta ordem, e o Jira apoia todas elas. Nem todo projeto precisa de todas: o usuário decide o ponto de entrada (por exemplo, um produto já estabelecido entra direto no Desenvolvimento). Cada fase tem uma skill, e todos os itens viram cards no Jira, com as mesmas colunas do quadro.
 
-| Etapa | O que acontece | Skill | Regras e templates |
-|-------|----------------|-------|--------------------|
-| Descoberta | Entender o projeto e pesquisar o que o time precisa saber. Termina no Lean Canvas | `discovery` | `rules/discovery.md`, `templates/spike.md`, `templates/spike-result.md`, `templates/lean-canvas.md`, `templates/interview-guide.md` |
-| Backlog | Propor o roadmap de Épicos a partir do Lean Canvas e os itens filhos de cada Épico, curtos | `backlog` | `rules/gates.md`, `templates/<tipo>.md` |
-| Elaboração | Detalhar um item por vez, com critérios de aceite verificáveis | `elaboration` | `rules/elaboration.md`, `rules/gates.md` |
+| Fase | O que acontece | Épico no Jira | Skill |
+|------|----------------|---------------|-------|
+| Ideação | Valida o negócio: entende o projeto e pesquisa o que o time precisa saber. Termina no Lean Canvas | `Ideação` | `ideation` |
+| PoC | Valida tecnicamente as hipóteses de solução, com experimentos de critérios definidos antes. Termina em uma decisão de seguir ou não | `PoC: <nome>` | `poc` |
+| Desenvolvimento | Propõe o roadmap de Épicos por valor e os itens filhos, curtos | Épicos por valor | `roadmap` |
 
-A skill `jira-sync` é o procedimento por trás de toda leitura e escrita no Jira.
+A elaboração (detalhar o card na coluna Elaboration) e o acesso ao Jira não são fases: são regras compartilhadas em `core/` (`core/elaboration.md` e `core/jira.md`), usadas por todas as skills.
 
-### Descoberta primeiro
+### Uma fase de cada vez
 
-Todo projeto começa com um Épico `Descoberta`. Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que o Épico de Descoberta esteja em **Closed**. Só o usuário pode dispensar essa regra, de forma explícita.
+Um projeto novo começa, por padrão, com um Épico `Ideação` (projetos antigos têm um Épico `Descoberta`, que vale como Ideação). Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que ele esteja em **Closed**. Depois, o usuário decide a próxima fase, em uma seção "Próxima fase" do comentário do Lean Canvas: PoC ou Desenvolvimento direto. Os Épicos de PoC são nomeados `PoC: <nome>` (pode haver vários). Os Épicos de desenvolvimento só nascem quando as PoCs que o usuário quer seguir estão em **Closed**, com a decisão de aprovar registrada no comentário de resultado de cada uma, ou quando o usuário escolheu o Desenvolvimento direto. Pular fases é uma escolha prevista, registrada em Premissas do primeiro Épico criado. Dispensar um gate no meio de uma fase é exceção, só o usuário pode fazer, de forma explícita, e só o usuário decide seguir ou não: o agente apenas propõe. O fluxo entre fases está em `core/phase-gates.md`.
 
-A Descoberta tem duas partes:
-- **Spikes de pesquisa**, com fontes citadas: mercado e concorrentes, tecnologias e arquitetura, restrições legais e de conformidade, custos e viabilidade econômica, métricas de sucesso, e até três Spikes específicos do projeto derivados da descrição. O resultado de cada Spike é um comentário no próprio card, no formato de `templates/spike-result.md`.
+A Ideação tem duas partes:
+- **Spikes de pesquisa**, com fontes citadas: mercado e concorrentes, tecnologias e arquitetura, restrições legais e de conformidade. Não há Spikes específicos de cada projeto: o texto dos padrões é adaptado ao projeto. O resultado de cada Spike é um comentário no próprio card, no formato de `.claude/skills/ideation/references/spike-result.md`.
 - **Pendências**: perguntas que alguém sabe responder diretamente (o problema, os usuários, quem decide, quem paga). Elas ficam no Épico e nunca viram Spike. Quando dependem do cliente, o agente gera um roteiro para o entrevistador. O cliente nunca conversa com o agente.
 
-O resultado final é o **Lean Canvas**, postado como comentário final do Épico de Descoberta. A Descoberta não especifica requisitos detalhados.
+O resultado da Ideação é o **Lean Canvas**, postado como comentário final do Épico. Ele descreve o problema, os clientes e as capacidades, e é agnóstico ao "como": nenhuma ferramenta, arquitetura ou formato.
+
+A **PoC** trata as soluções candidatas como hipóteses. Cada uma vira um Experimento filho de um Épico `PoC: <nome>`, com métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
+
+### Desenvolvimento: MVP e features futuras
+
+O MVP é a menor entrega que valida a proposta de valor e costuma ser o primeiro Épico (às vezes alguns). O "Objetivo" do Épico começa com "MVP:". As features futuras são Épicos posteriores, criados um de cada vez, depois de aprender com o MVP. Um Épico precisa poder ser fechado, sem Épico guarda-chuva que fica aberto para sempre. Em um produto estabelecido, todo Épico é de feature e nenhum é MVP.
 
 ### Hierarquia
 
-Épico > item filho. Os tipos de item filho são Story, Bug, Enabler, Spike e Experimento, todos diretamente sob o Épico, ligados pelo campo `Parent`. Não existem outros níveis (Iniciativa, Task, Sub-task), a menos que o usuário peça. Os Épicos nascem dos blocos do Lean Canvas, por resultado de valor para o usuário.
+Épico > item filho. Os tipos de item filho são Story, Bug, Enabler, Spike e Experimento, todos diretamente sob o Épico, ligados pelo campo `Parent`. Não existem outros níveis (Iniciativa, Task, Sub-task), a menos que o usuário peça. Os Épicos de desenvolvimento nascem dos blocos do Lean Canvas e da PoC aprovada, por resultado de valor para o usuário.
 
 ### Quadro e quem move os cards
 
 Fluxo do quadro: Backlog > Elaboration > Ready for Implementation > Implementation > UAT > Closed.
 
 **O agente nunca muda o status de um card.** Quem move é o usuário, na interface do Jira:
-1. A skill `backlog` cria os cards em Backlog, curtos: a Story tem a frase "Como... quero... para...", o Spike tem só a pergunta principal.
+1. A skill da fase cria os cards em Backlog, curtos: a Story tem a frase "Como... quero... para...", o Spike tem só a pergunta principal.
 2. O usuário move o card para Elaboration.
-3. A skill `elaboration` encontra os cards nessa coluna e acrescenta a Parte 2 do template: critérios de aceite em EARS (comportamento) e Planguage (qualidade mensurável). Para Spike e Experimento, critérios de conclusão ou sucesso verificáveis.
+3. O agente encontra os cards nessa coluna e segue `core/elaboration.md`, que acrescenta a Parte 2 do template: critérios de aceite em EARS (comportamento) e Planguage (qualidade mensurável). Para Spike e Experimento, critérios de conclusão ou sucesso verificáveis.
 4. O time conduz o card pelas colunas seguintes. Um Spike segue o mesmo fluxo, e a pesquisa é feita com o card em Implementation, quando o usuário pede.
 
-Os Épicos são criados em Backlog e movidos pelo time. Eles não têm elaboração: nascem completos, seguindo `templates/epic.md`.
+Os Épicos são criados em Backlog e movidos pelo time. Eles não têm elaboração: nascem completos, seguindo `core/templates/epic.md`.
 
 ### Pendências e a label `pending`
 
@@ -50,7 +56,7 @@ Tudo o que é desconhecido vira Pendência no card, e o card recebe a label `pen
 
 ### Gates e auditoria
 
-Dois portões de qualidade, descritos em `rules/gates.md`:
+Dois portões de qualidade, descritos em `core/gates.md`:
 - **Gate 1 (Backlog):** o item segue o template, nada foi inventado, tem Épico pai, não duplica outro e não tem critérios de aceite nem solução de design ainda.
 - **Gate 2 (Elaboração):** critérios verificáveis (sem termos vagos como "rápido" ou "intuitivo"), requisitos não funcionais do Épico respeitados, conteúdo específico do tipo completo e, para Story, o checklist INVEST.
 
@@ -69,9 +75,10 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 4. Nada é inventado: informação ausente vira pergunta ou Pendência.
 5. Trabalho em passos pequenos: propor, confirmar, seguir. Nunca um backlog inteiro de uma vez.
 6. O acesso ao Jira é só pelo MCP da Atlassian.
-7. A Descoberta vem primeiro.
+7. As fases vêm em ordem: Ideação, PoC, Desenvolvimento.
 8. O agente nunca muda o status de um card.
 9. Um item `pending` não vai de Elaboration para Ready for Implementation.
+10. O Lean Canvas é agnóstico ao "como", e a decisão de seguir ou não depois da PoC é do usuário.
 
 ## Como usar
 
@@ -81,39 +88,40 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 
 | Comando | Quando usar |
 |---------|-------------|
-| `/discovery <nome> <descrição curta>` | Começar um projeto, ou continuar uma Descoberta em andamento |
-| `/backlog` | Depois da Descoberta, para criar Épicos e itens filhos a partir do Lean Canvas |
-| `/elaboration` | Para detalhar os cards que você moveu para Elaboration, resolver Pendências ou dividir itens grandes |
-| `/jira-sync` | Chamada pelas outras skills. Define como ler e escrever no Jira |
+| `/ideation <nome> <descrição curta>` | Começar um projeto, ou continuar uma Ideação em andamento |
+| `/poc` | Depois da Ideação, para propor hipóteses de solução, criar o Épico `PoC: <nome>` e registrar o resultado |
+| `/roadmap` | Depois da PoC aprovada, para criar Épicos de desenvolvimento e itens filhos |
+
+Detalhar cards na coluna Elaboration, resolver Pendências e dividir itens grandes não tem skill própria: peça ao agente e ele segue `core/elaboration.md` a partir do Épico pai do card.
 
 Em toda escrita o agente mostra um plano em tabela (operação, tipo, Épico pai, resumo, campos), espera sua aprovação, executa e relê o Jira para confirmar o resultado.
 
-**Roteiros para o cliente:** quando há Pendências que só o cliente responde, o agente grava um roteiro em `interviews/<projeto>/`. Essa pasta é temporária e ignorada pelo git. O entrevistador devolve o arquivo preenchido, o agente resume as respostas para validação e só então propõe atualizar o Jira.
+**Roteiros para o cliente:** quando há Pendências que só o cliente responde, o agente grava um roteiro em `projects/<projeto>/`. Essa pasta é um buffer de rascunhos, temporária e ignorada pelo git, que também guarda resultados de Spikes, o Lean Canvas e propostas de backlog antes do envio ao Jira (regras em `core/drafts.md`). O entrevistador devolve o arquivo preenchido, o agente resume as respostas para validação e só então propõe atualizar o Jira.
 
 ## Estrutura do repositório
 
 ```
-AGENTS.md              regras invioláveis e índice, sempre carregado pelo agente
-rules/
-  discovery.md         Descoberta: Spikes padrão, Pendências, gate
-  elaboration.md       elaborar, dividir itens, resolver Pendências
+AGENTS.md              regras invioláveis e mapa, sempre carregado pelo agente
+core/                  compartilhado entre as fases, lido sob demanda
+  phase-gates.md       fluxo entre fases, como detectar a fase, dispensa
+  jira.md              campos, tipos, labels, quadro, MCP, plano e aprovação
+  elaboration.md       elaborar cards, resolver Pendências
+  drafts.md            buffer de rascunhos em projects/ antes do envio ao Jira
   gates.md             Gate 1, Gate 2, INVEST, auditoria
-  jira.md              campos, tipos, labels, quadro, uso do MCP
-templates/
-  epic.md  story.md  bug.md  enabler.md  spike.md  experiment.md
-  spike-result.md      comentário de resultado de um Spike
-  lean-canvas.md       comentário final do Épico de Descoberta
-  interview-guide.md   banco de perguntas para o entrevistador
+  templates/           epic  story  bug  enabler  spike  experiment
 .claude/skills/
-  discovery/  backlog/  elaboration/  jira-sync/
+  ideation/            SKILL.md e references/ (rules, spike-result, lean-canvas, interview-guide)
+  poc/                 SKILL.md e references/ (rules, poc-result)
+  roadmap/             SKILL.md e references/ (splitting)
 ```
 
-O `AGENTS.md` carrega o mínimo, e os demais arquivos são lidos só quando relevantes, para manter o contexto do agente enxuto.
+O `AGENTS.md` carrega o mínimo, e os demais arquivos são lidos só quando relevantes: cada skill de fase lê apenas o `references/` que o passo em execução indica, e o que é compartilhado fica em `core/`. Assim o contexto do agente fica enxuto em cada fase.
 
 ## Convenções
 
 - **Idioma:** instruções, regras e skills em inglês. Conteúdo do backlog (títulos, descrições, critérios) em português do Brasil.
 - **Campos preenchidos no Jira:** Resumo, Descrição e Labels, além do tipo e do `Parent`. Campos personalizados específicos do projeto não são preenchidos pelo kit. Recomenda-se ocultá-los e manter tudo na Descrição. A label `pending` precisa estar disponível também no tipo Épico.
+- **Dependências:** são vínculos `Blocks` do Jira ("bloqueia" e "é bloqueado por"), criados depois dos itens, um por linha do plano e com aprovação de cada um. O agente aponta um item em andamento cujo bloqueador ainda não foi fechado.
 - **Prioridade:** o agente nunca preenche. Pode sugerir uma ordem em texto, e a decisão é do usuário.
 - **Parágrafos contínuos:** nos arquivos Markdown, cada parágrafo fica em uma única linha, sem quebras manuais.
 - **Alterando o kit:** uma regra vale em um único lugar. Ao mudar uma, procure por referências no `AGENTS.md`, nas skills e nos templates.

@@ -1,6 +1,6 @@
 # Interview guide template
 
-Question bank for interviewing the client, conducted by a team member (the interviewer). The client never talks to the agent. It is not an upfront questionnaire: when open Pendências need the client, the agent picks the matching questions from this bank, adds specific ones, writes the result to `interviews/<project>/roteiro.md` (or `roteiro-<item-key>.md` when it comes from the elaboration of a single item) and, once filled in by the interviewer, reads it back. Output in Brazilian Portuguese. The file is a working document, not backlog state: Jira remains the source of truth.
+Question bank for interviewing the client, conducted by a team member (the interviewer). The client never talks to the agent. It is not an upfront questionnaire: when open Pendências need the client, the agent picks the matching questions from this bank, adds specific ones, writes the result to `projects/<project>/roteiro.md` (or `roteiro-<item-key>.md` when it comes from the elaboration of a single item) and, once filled in by the interviewer, reads it back. Output in Brazilian Portuguese. The file is a working document, not backlog state: Jira remains the source of truth.
 
 ````
 # Roteiro de entrevista: <nome do projeto>

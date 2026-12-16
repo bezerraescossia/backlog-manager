@@ -1,6 +1,6 @@
 # Gates
 
-Read this file before writing or reviewing any item. Quality is checked at two gates that match the board: entering Backlog and finishing Elaboration. The user moves the cards between columns, and Ready for Implementation and beyond belong to the team.
+Read this file before writing or reviewing any item. Quality is checked at two gates that match the board: entering Backlog and finishing Elaboration. The user moves the cards between columns, and Ready for Implementation and beyond belong to the team. The gates between phases are in `core/phase-gates.md`.
 
 ## Self-check
 
@@ -12,17 +12,22 @@ The user moves the cards, but the agent never assumes a card in a column passed 
 - Item in Elaboration that fails Gate 1: say what is missing.
 - Item in Ready for Implementation or beyond that fails Gate 2: list the failed checks.
 - Item with the `pending` label in Ready for Implementation or beyond: always a problem. A `pending` item must not leave Elaboration until its Pendências are resolved and the label is removed.
+- Epic out of order (for example a development Epic while an adopted PoC is not approved): see "Audit" in `core/phase-gates.md`.
+- Item in Implementation or beyond with a blocker (`is blocked by`) that is not Closed: report it as a problem.
+- PoC Epic that fails Gate 1 (see below): say what is missing.
 Report each finding with the item key, the failed check and what would fix it. The decision to move the card back or leave it stays with the user.
 
 ## Gate 1: Backlog (all items)
 
-- The item follows its template in `templates/` and every required section is filled in the right language (PT-BR).
+- The item follows its template in `core/templates/` (or the phase's `references/`) and every required section is filled in the right language (PT-BR).
 - The Summary names the deliverable, not the activity.
 - Nothing is invented. Unknown information is under Pendências, with the `pending` label.
 - Child items have a `Parent` Epic and clearly contribute to that Epic's objective.
+- Known dependencies are declared as `Blocks` links (`core/jira.md`, "Dependencies"), without cycles. An item that depends on another is not left without the link.
 - No overlap: the item does not duplicate another item, nor the scope of another Epic. Search Jira for similar items before creating one.
 - Child items have no acceptance criteria and no solution design yet.
-- Epics are complete from the start (they have no Elaboration): every section of `templates/epic.md` is filled, explicitly justified as omitted, or listed under Pendências with the `pending` label, and the success metrics are measurable.
+- Epics are complete from the start (they have no Elaboration): every section of `core/templates/epic.md` is filled, explicitly justified as omitted, or listed under Pendências with the `pending` label, and the success metrics are measurable.
+- PoC Epic: each hypothesis is a candidate solution tied to a Lean Canvas capacity, has a time box, and has success and failure criteria set up front. The Lean Canvas itself names no tool, architecture or format.
 
 ## Gate 2: Elaboration (child items)
 
@@ -42,5 +47,5 @@ Applies to Story only.
 - **Negotiable**: describes the need, not the implementation.
 - **Valuable**: the `para <benefício>` clause names a real benefit.
 - **Estimable**: enough is known to understand and detail the Story. If not, create a Spike.
-- **Small**: fits in one sprint. If it does not, propose splitting it (see `rules/elaboration.md`). Do not split without approval.
+- **Small**: fits in one sprint. If it does not, propose splitting it (see `.claude/skills/roadmap/references/splitting.md`). Do not split without approval.
 - **Testable**: passes the verifiable criteria check above.

@@ -39,4 +39,6 @@ Acreditamos que <mudança> resultará em <efeito> para <público>.
 <open questions, or "Nenhuma">
 ```
 
-Rules: success and failure criteria must be defined before the experiment starts.
+Rules:
+- Success and failure criteria must be defined before the experiment starts, and are never softened after seeing the result.
+- In the PoC Epic, an Experimento tests a candidate solution. Its Métrica and criteria may be technical (feasibility, quality, cost, time), not only user demand. Keep it time-boxed: state the Duração.
