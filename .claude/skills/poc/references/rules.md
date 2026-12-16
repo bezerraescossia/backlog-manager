@@ -21,16 +21,16 @@ The PoC phase validates the solution technically, before development. The Lean C
 ## Structure in Jira
 
 - One Epic per main hypothesis, named `PoC: <short name of what it validates>` (for example "PoC: Pipeline de dois agentes para gerar cenário a partir de texto"), created only when the Ideation Epic is Closed, an option was chosen and `solucoes.html` is `aprovado`. A project may have several. Propose the name with the draft and never reuse a bare `PoC`.
-- Each chosen option from the design is the main hypothesis of one Epic. The Epic holds a chain of slice Experimentos, optional premise Experimentos for isolated unknowns, and optional complementary ones.
-- Mark the role at the start of each Experimento's Summary: `(fatia N)` for each slice before the last, `(principal)` for the last slice (the full scenario, which tests the whole hypothesis), `(premissa)` for an isolated unknown that blocks the first slice, and `(complementar)` for a check that does not block the chain (for example one that runs after the main Experimento, or an independent verification). Spikes and Enablers are not marked. The marker is part of the title, no label or field is added. The Epic follows `core/templates/epic.md` with the exceptions below.
-- Each slice and premise is an Experimento (`core/templates/experiment.md`), a direct child of the PoC Epic. Use a Spike only for pure research with no test. Enablers and Stories may appear only when a test needs them, and stay minimal.
+- Each chosen option from the design is the hypothesis of one Epic. The Epic holds only three kinds of child: Experimentos, which are always vertical slices, and Spikes and Enablers, which support them. There is no other role: no main, premise or complementary Experimento.
+- Mark the order at the start of each Experimento's Summary with `(fatia N)`, N counting from 1 in the order of the chain. Spikes and Enablers are not marked. The marker is part of the title, no label or field is added. The Epic follows `core/templates/epic.md` with the exceptions below.
+- Each slice is an Experimento (`core/templates/experiment.md`), a direct child of the PoC Epic, and always runs end to end. An unknown that does not fit a slice is a Spike (research or learning) or an Enabler (something to build that the slices depend on, such as a tool or a contract), never an Experimento. Stories may appear only when a test needs them, and stay minimal.
 
 ## Slices
 
 - A slice is a vertical, end-to-end test of the option, never a layer or a component in isolation.
-- Slice 1 is the thinnest path that works end to end. Each next slice adds one constraint or scenario from the progression axes. The last slice is the full scenario and is the `(principal)` Experimento.
-- Slices are chained with `Blocks` (slice N blocks slice N+1). Premise Experimentos (and their supporting Spikes or Enablers) block slice 1.
-- Default is 2 to 4 slices per option, each with its own time box. Justify any number outside that range.
+- Slice 1 is the thinnest path that works end to end. Each next slice adds one constraint or scenario from the progression axes. The last slice is the full scenario and tests the Epic's hypothesis as a whole.
+- Slices are chained with `Blocks` (slice N blocks slice N+1). A Spike or Enabler blocks the first slice that depends on it.
+- Default is 2 to 4 slices per option, each with its own time box. Justify any number outside that range in the Epic (for example, when the team's design asks for each check).
 - Each slice has its own metric, success and failure criteria, duration and decision after the result, set before the card exists and never softened. Its card says what it adds over the previous slice.
 - When two or more options go to the PoC, their slices use the same axes and scenarios whenever possible so the results are comparable. What is not comparable is said explicitly in the result.
 - Stop rule: when a slice fails its criteria, the next ones do not run. The result records how far the solution holds. The agent proposes to adjust the option (a new slice), stop, or follow with the constraint as a known limitation, and never softens a criterion. The user decides.
@@ -39,7 +39,7 @@ The PoC phase validates the solution technically, before development. The Lean C
 
 - **Contexto e problema**: cite the Lean Canvas blocks the hypothesis serves and the design document it came from (file name).
 - **Objetivo**: decide whether the candidate solution is technically viable enough to start development.
-- **Hipótese**: the main hypothesis, in the Epic template wording, with its success and failure criteria. Slices and premises are listed under Escopo.
+- **Hipótese**: the main hypothesis, in the Epic template wording, with its success and failure criteria. Slices, Spikes and Enablers are listed under Escopo.
 - **Omitted sections**: Requisitos funcionais and Requisitos não funcionais. Say explicitly that they are omitted because they are born in the development Epics.
 - **Critério de conclusão**: all Experimentos Closed (or the progression stopped at a failed slice) and the result comment (`references/poc-result.md`) posted.
 - **Premissas, Riscos, Partes interessadas**: from the Ideation Epic and the Lean Canvas, otherwise Pendências. Discarded options from the design go here, each with the reason.

@@ -27,7 +27,7 @@ Ideation -> PoC -> Development, in order, each optional by the user's decision (
 | Phase | Skill | What it does |
 |-------|-------|--------------|
 | Ideation (validates the business) | `ideation` | `Ideação` Epic, research Spikes, client questions, Lean Canvas |
-| PoC (validates the solution technically) | `poc` | HTML solution design discussed with the technical team, then `PoC: <nome>` Epics (one per main hypothesis) tested by vertical slices (Experimentos) and premise Experimentos, result and go/no-go proposal |
+| PoC (validates the solution technically) | `poc` | HTML solution design discussed with the technical team, then `PoC: <nome>` Epics (one per main hypothesis) tested by vertical slices (Experimentos) supported by Spikes and Enablers, result and go/no-go proposal |
 | Development | `roadmap` | Epics by user value, child items, splitting |
 
 Which phase is the project in? Read `core/phase-gates.md`. For a request about one card (elaborate it, resolve its Pendências), read its parent Epic and use the skill of that phase, which points to `core/elaboration.md`.

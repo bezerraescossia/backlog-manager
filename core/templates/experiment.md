@@ -41,5 +41,5 @@ Acreditamos que <mudança> resultará em <efeito> para <público>.
 
 Rules:
 - Success and failure criteria must be defined before the experiment starts, and are never softened after seeing the result.
-- In the PoC Epic, an Experimento is a vertical slice of a candidate solution (or a premise): its Part 1 says what it adds over the previous slice (a constraint or a scenario). See `.claude/skills/poc/references/rules.md`, "Slices".
+- In the PoC Epic, an Experimento is always a vertical slice of a candidate solution (an unknown that is not an end-to-end test is a Spike or an Enabler): its Part 1 says what it adds over the previous slice (a constraint or a scenario). See `.claude/skills/poc/references/rules.md`, "Slices".
 - In the PoC Epic, an Experimento tests a candidate solution. Its Métrica and criteria may be technical (feasibility, quality, cost, time), not only user demand. Keep it time-boxed: state the Duração.

@@ -65,7 +65,7 @@ status: rascunho
   <ul><li><componente>: <responsabilidade></li></ul>
 
   <h3>Suposições críticas</h3>
-  <!-- As que podem fazer a opção falhar. Alimentam as premissas do passo 2. -->
+  <!-- As que podem fazer a opção falhar. Alimentam os Spikes, Enablers e fatias do passo 2. -->
   <ul><li>...</li></ul>
 
   <h3>Riscos técnicos</h3>

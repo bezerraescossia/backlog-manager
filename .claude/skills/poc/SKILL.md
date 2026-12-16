@@ -13,7 +13,7 @@ Read the Epics from Jira and run the "Audit" from `core/phase-gates.md` and the 
 
 - Ideation adopted and its Epic not Closed (and gate not waived): stop and point to the `ideation` skill. Ideation closed with "Próxima fase" `Desenvolvimento direto`: point to the `roadmap` skill unless the user asks for a PoC anyway. Project entering at PoC (no Ideation): step 1 with the problem and capacities the user gives, and record the entry point under Premissas of the PoC Epic.
 - No PoC Epic (title starting with `PoC`), or the user wants to test another main hypothesis: look for `projects/<project>/solucoes.html` (`core/drafts.md`). Missing, or with status `rascunho`: step 1. Status `em discussão`: the pause of step 1 is still open, ask the user for the team's feedback. Status `aprovado`: step 2. The file only says where the design stands, it is never backlog state.
-- A PoC Epic exists with Experimentos not yet concluded: step 4. A new premise of an open PoC Epic is a premise Experimento added to it. An uncertainty that appears after the Epic is Closed goes to a Spike or Experimento in a development Epic.
+- A PoC Epic exists with Experimentos not yet concluded: step 4. A new unknown of an open PoC Epic is a Spike or an Enabler added to it (or a new slice, if it is an end-to-end test). An uncertainty that appears after the Epic is Closed goes to a Spike or Experimento in a development Epic.
 - All Experimentos concluded (or the progression stopped at a failed slice) and no result comment: step 5.
 - Every PoC Epic Closed with the decision recorded: the PoCs are done, point the user to the `roadmap` skill and stop.
 
@@ -32,13 +32,13 @@ The Lean Canvas says what and for whom, never how. This step draws the possible 
 
 1. Each chosen option is a main hypothesis, which gets its own `PoC: <nome>` Epic. Define with the user, for each: the metric, the success and failure criteria, the time box and the decision after the result. Unknowns go to Pendências.
 2. Turn the option's progression axes into a plan of 2 to 4 vertical slices, as in "Slices" in `references/rules.md`: the first is the thinnest end-to-end path, each next one adds a constraint or scenario, the last one is the full scenario. With two or more options, use the same axes and scenarios in all of them and say what is not comparable.
-3. The option's critical assumptions that do not fit a slice become premise Experimentos (a Spike for pure research).
+3. The option's critical assumptions that do not fit a slice become Spikes (research or learning) or Enablers (something to build that the slices depend on). An Experimento is always a slice.
 4. Discuss with the user: add, remove, merge or split. Criteria are closed with the user before the cards exist.
 
 ## Step 3: Epic and Experimentos
 
-1. Build the `PoC: <nome>` Epic (propose the name) as in "PoC Epic content" in `references/rules.md`, with the slices, the premise Experimentos and any complementary ones, each with Part 1 of its template in Backlog. Start each Experimento title with its marker (`(fatia N)`, `(principal)`, `(premissa)` or `(complementar)`, see `references/rules.md`). The discarded options and their reasons go in the Epic text.
-2. Propose the dependencies between the children (`Blocks` links, see "Dependencies" in `core/jira.md`) and get approval for each.
+1. Build the `PoC: <nome>` Epic (propose the name) as in "PoC Epic content" in `references/rules.md`, with the slices (Experimentos) and the Spikes and Enablers that support them, each with Part 1 of its template in Backlog. Start each Experimento title with `(fatia N)` (see `references/rules.md`). The discarded options and their reasons go in the Epic text.
+2. Propose the dependencies between the children (the chain of slices, and each Spike or Enabler blocking the first slice that needs it) (`Blocks` links, see "Dependencies" in `core/jira.md`) and get approval for each.
 3. Run the self-check from `core/gates.md` (Gate 1), then present and execute one plan as in `core/jira.md`: the Epic and the children first, then one row per link, then one row to attach the approved `solucoes.html` to the first Epic created ("Attachments" in `core/jira.md`). The other Epics cite the file name instead of duplicating it.
 
 ## Step 4: Experimentos

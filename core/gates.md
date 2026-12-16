@@ -27,7 +27,7 @@ Report each finding with the item key, the failed check and what would fix it. T
 - No overlap: the item does not duplicate another item, nor the scope of another Epic. Search Jira for similar items before creating one.
 - Child items have no acceptance criteria and no solution design yet.
 - Epics are complete from the start (they have no Elaboration): every section of `core/templates/epic.md` is filled, explicitly justified as omitted, or listed under Pendências with the `pending` label, and the success metrics are measurable.
-- PoC Epic: each hypothesis is a candidate solution tied to a Lean Canvas capacity, has a time box, and has success and failure criteria set up front. The Lean Canvas itself names no tool, architecture or format. The Epic comes from an option of an approved `solucoes.html` and cites it. Its Experimentos are slices chained with `Blocks` (2 to 4, or the deviation is justified), each with its own criteria set up front and what it adds over the previous one, the last one marked `(principal)`.
+- PoC Epic: each hypothesis is a candidate solution tied to a Lean Canvas capacity, has a time box, and has success and failure criteria set up front. The Lean Canvas itself names no tool, architecture or format. The Epic comes from an option of an approved `solucoes.html` and cites it. Its Experimentos are slices chained with `Blocks` (2 to 4, or the deviation is justified), each with its own criteria set up front and what it adds over the previous one, each marked `(fatia N)`. Every other child is a Spike or an Enabler, and none is marked as main, premise or complementary.
 
 ## Gate 2: Elaboration (child items)
 
