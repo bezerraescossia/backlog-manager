@@ -4,7 +4,7 @@ Posted as the final comment on the PoC Epic (`PoC`) when its Experimentos are co
 
 ```
 ## Hipóteses testadas
-- <Experimento (chave Jira): hipótese em uma linha>
+- <Experimento (chave Jira): hipótese em uma linha, marcada como principal ou premissa>
 
 ## Resultado por hipótese
 | Hipótese | Critério de sucesso e de fracasso (definidos antes) | Resultado medido | Veredito |

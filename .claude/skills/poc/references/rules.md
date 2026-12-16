@@ -8,14 +8,16 @@ The PoC phase validates the solution technically, before development. The Lean C
 
 ## Structure in Jira
 
-- One Epic named `PoC` per project, created only when the Ideation Epic is Closed. Several candidate solutions live inside it, each as its own Experimento (with its supporting Spike or Enabler), and the result comment gives a verdict per hypothesis. It follows `core/templates/epic.md` with the exceptions below.
+- One Epic per main hypothesis, named `PoC: <short name of what it validates>` (for example "PoC: Pipeline de dois agentes para gerar cenário a partir de texto"), created only when the Ideation Epic is Closed. A project may have several. Propose the name with the draft and never reuse a bare `PoC`.
+- Inside the Epic there is one main Experimento, which tests the whole hypothesis, and premise Experimentos, simpler ones that validate the assumptions the main one depends on. Premise Experimentos (and their supporting Spikes or Enablers) block the main one with `Blocks` links. The result comment gives a verdict for the main hypothesis and for each premise.
+- Mark the role at the start of each Experimento's Summary: `(principal)` for the main one, `(premissa)` for each one that blocks it, and `(complementar)` for a check that does not block it (for example one that runs after the main Experimento, or an independent verification). Spikes and Enablers are not marked. The marker is part of the title, no label or field is added. It follows `core/templates/epic.md` with the exceptions below.
 - Each candidate solution is an Experimento (`core/templates/experiment.md`), a direct child of the PoC Epic. Use a Spike only for pure research with no test. Enablers and Stories may appear only when a test needs them, and stay minimal.
 
 ## PoC Epic content
 
 - **Contexto e problema**: cite the Lean Canvas blocks the hypotheses serve.
 - **Objetivo**: decide whether the candidate solutions are technically viable enough to start development.
-- **Hipótese**: the candidate solutions in one line each.
+- **Hipótese**: the main hypothesis, in the Epic template wording, with its success and failure criteria. Premises are listed under Escopo.
 - **Omitted sections**: Requisitos funcionais and Requisitos não funcionais. Say explicitly that they are omitted because they are born in the development Epics.
 - **Critério de conclusão**: all Experimentos Closed and the result comment (`references/poc-result.md`) posted.
 - **Premissas, Riscos, Partes interessadas**: from the Ideation Epic and the Lean Canvas, otherwise Pendências.

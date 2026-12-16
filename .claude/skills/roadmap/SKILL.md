@@ -9,7 +9,7 @@ Read `core/phase-gates.md` first (flow between phases and phase detection), `cor
 
 ## Before starting
 
-1. Check the gates in `core/phase-gates.md` for the phases the project adopted: the PoC Epic Closed with the approval recorded, or "Próxima fase" `Desenvolvimento direto`, or an entry point at Development recorded, or an explicit waiver. With none of these, stop and say so, pointing to the `ideation` or `poc` skill, or ask the user to decide the entry point.
+1. Check the gates in `core/phase-gates.md` for the phases the project adopted: every PoC Epic the user chose to pursue Closed with the approval recorded, or "Próxima fase" `Desenvolvimento direto`, or an entry point at Development recorded, or an explicit waiver. With none of these, stop and say so, pointing to the `ideation` or `poc` skill, or ask the user to decide the entry point.
 2. Read from Jira what exists: the Lean Canvas (final comment on the Ideation Epic), the research results and the PoC result comments. If there are none, collect the context from the user and propose recording the entry point under Premissas of the first Epic.
 3. Read the existing Epics and child items, to avoid overlap and to resume where a previous run stopped.
 

@@ -13,7 +13,7 @@ O trabalho segue três fases, sempre nesta ordem, e o Jira apoia todas elas. Nem
 | Fase | O que acontece | Épico no Jira | Skill |
 |------|----------------|---------------|-------|
 | Ideação | Valida o negócio: entende o projeto e pesquisa o que o time precisa saber. Termina no Lean Canvas | `Ideação` | `ideation` |
-| PoC | Valida tecnicamente as hipóteses de solução, com experimentos de critérios definidos antes. Termina em uma decisão de seguir ou não | `PoC` | `poc` |
+| PoC | Valida tecnicamente as hipóteses de solução, com experimentos de critérios definidos antes. Termina em uma decisão de seguir ou não | `PoC: <nome>` | `poc` |
 | Desenvolvimento | Propõe o roadmap de Épicos por valor e os itens filhos, curtos | Épicos por valor | `roadmap` |
 
 A elaboração (detalhar o card na coluna Elaboration) e o acesso ao Jira não são fases: são regras compartilhadas em `core/` (`core/elaboration.md` e `core/jira.md`), usadas por todas as skills.
@@ -25,7 +25,7 @@ flowchart TD
     INI(["Projeto"]) --> ENT{"Ponto de entrada<br/>decide o usuário"}
 
     IDE["Ideação<br/>Épico Ideação, Spikes de pesquisa<br/>e Lean Canvas"]
-    POC["PoC<br/>Épico PoC, um Experimento<br/>por hipótese"]
+    POC["PoC<br/>Épico PoC: nome, uma hipótese principal<br/>com Experimentos de premissa"]
 
     subgraph DEV["Desenvolvimento: Épicos por valor e itens filhos"]
         MVP["Produto novo: o primeiro Épico<br/>é o MVP"]
@@ -51,7 +51,7 @@ O agente propõe o ponto de entrada, a próxima fase e a decisão de seguir, mas
 
 ### Uma fase de cada vez
 
-Um projeto novo começa, por padrão, com um Épico `Ideação` (projetos antigos têm um Épico `Descoberta`, que vale como Ideação). Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que ele esteja em **Closed**. Depois, o usuário decide a próxima fase, em uma seção "Próxima fase" do comentário do Lean Canvas: PoC ou Desenvolvimento direto. Há um único Épico `PoC` por projeto, e as várias soluções candidatas são Experimentos dentro dele. Os Épicos de desenvolvimento só nascem quando o Épico `PoC` está em **Closed**, com a decisão de aprovar registrada no comentário de resultado (que traz um veredito por hipótese), ou quando o usuário escolheu o Desenvolvimento direto. Pular fases é uma escolha prevista, registrada em Premissas do primeiro Épico criado. Dispensar um gate no meio de uma fase é exceção, só o usuário pode fazer, de forma explícita, e só o usuário decide seguir ou não: o agente apenas propõe. O fluxo entre fases está em `core/phase-gates.md`.
+Um projeto novo começa, por padrão, com um Épico `Ideação` (projetos antigos têm um Épico `Descoberta`, que vale como Ideação). Nenhum outro Épico, e nenhum item filho de outro Épico, é criado no Jira até que ele esteja em **Closed**. Depois, o usuário decide a próxima fase, em uma seção "Próxima fase" do comentário do Lean Canvas: PoC ou Desenvolvimento direto. Cada Épico de PoC, nomeado `PoC: <nome>`, testa uma hipótese principal, e um projeto pode ter vários. Os Épicos de desenvolvimento só nascem quando os Épicos de PoC que o usuário quer seguir estão em **Closed**, com a decisão de aprovar registrada no comentário de resultado de cada um, ou quando o usuário escolheu o Desenvolvimento direto. Pular fases é uma escolha prevista, registrada em Premissas do primeiro Épico criado. Dispensar um gate no meio de uma fase é exceção, só o usuário pode fazer, de forma explícita, e só o usuário decide seguir ou não: o agente apenas propõe. O fluxo entre fases está em `core/phase-gates.md`.
 
 A Ideação tem duas partes:
 - **Spikes de pesquisa**, com fontes citadas: mercado e concorrentes, tecnologias e arquitetura, restrições legais e de conformidade. Não há Spikes específicos de cada projeto: o texto dos padrões é adaptado ao projeto. O resultado de cada Spike é um comentário no próprio card, no formato de `.claude/skills/ideation/references/spike-result.md`.
@@ -59,7 +59,7 @@ A Ideação tem duas partes:
 
 O resultado da Ideação é o **Lean Canvas**, postado como comentário final do Épico. Ele descreve o problema, os clientes e as capacidades, e é agnóstico ao "como": nenhuma ferramenta, arquitetura ou formato.
 
-A **PoC** trata as soluções candidatas como hipóteses. Cada uma vira um Experimento filho do Épico `PoC`, com métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
+A **PoC** trata as soluções candidatas como hipóteses. Cada hipótese principal vira um Épico `PoC: <nome>`. Dentro dele há um Experimento principal, que testa a hipótese inteira, e Experimentos de premissa, mais simples, que validam as suposições de que ela depende e a bloqueiam. Os Experimentos levam o papel no início do título: `(principal)`, `(premissa)` para os que bloqueiam a principal, e `(complementar)` para as verificações que não a bloqueiam. Todos têm métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, com o veredito da hipótese principal e de cada premissa, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
 
 ### Desenvolvimento: MVP e features futuras
 
@@ -131,7 +131,7 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 | Comando | Quando usar |
 |---------|-------------|
 | `/ideation <nome> <descrição curta>` | Começar um projeto, ou continuar uma Ideação em andamento |
-| `/poc` | Depois da Ideação (se a "Próxima fase" for PoC) ou como ponto de entrada, para propor hipóteses de solução, criar o Épico `PoC` e registrar o resultado |
+| `/poc` | Depois da Ideação (se a "Próxima fase" for PoC) ou como ponto de entrada, para propor hipóteses de solução, criar um Épico `PoC: <nome>` e registrar o resultado |
 | `/roadmap` | Depois da PoC aprovada, com o Desenvolvimento direto escolhido, ou como ponto de entrada (por exemplo, produto estabelecido), para criar Épicos de desenvolvimento e itens filhos |
 
 Detalhar cards na coluna Elaboration, resolver Pendências e dividir itens grandes não tem skill própria: peça ao agente e ele segue `core/elaboration.md` a partir do Épico pai do card.

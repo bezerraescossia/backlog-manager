@@ -57,5 +57,5 @@ Rules:
 - Requisitos funcionais at this level are capabilities, not acceptance criteria. Acceptance criteria (EARS) belong to the child items in Elaboration.
 - Requisitos não funcionais are inherited by every child item. Do not repeat them there unless a child has a stricter value.
 - The hypothesis may be omitted for epics that are mandatory work (compliance, tech debt) and have no assumption to validate. Say so explicitly instead of leaving it blank.
-- The phase Epics (`Ideação` and `PoC`) have their own exceptions, which omit Requisitos funcionais and Requisitos não funcionais with an explicit reason. They are defined in `.claude/skills/ideation/references/rules.md` and `.claude/skills/poc/references/rules.md`, not here.
+- The phase Epics (`Ideação` and `PoC: <nome>`) have their own exceptions, which omit Requisitos funcionais and Requisitos não funcionais with an explicit reason. They are defined in `.claude/skills/ideation/references/rules.md` and `.claude/skills/poc/references/rules.md`, not here.
 - If any section has open questions, add the `pending` label to the Epic.
