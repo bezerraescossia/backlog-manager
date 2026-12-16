@@ -25,7 +25,7 @@ flowchart TD
     INI(["Projeto"]) --> ENT{"Ponto de entrada<br/>decide o usuário"}
 
     IDE["Ideação<br/>Épico Ideação, Spikes de pesquisa<br/>e Lean Canvas"]
-    POC["PoC<br/>Épico PoC: nome, uma hipótese principal<br/>com Experimentos de premissa"]
+    POC["PoC<br/>Desenho de soluções em HTML (pausa para a equipe),<br/>depois Épico PoC: nome, uma hipótese principal<br/>testada em fatias verticais"]
 
     subgraph DEV["Desenvolvimento: Épicos por valor e itens filhos"]
         MVP["Produto novo: o primeiro Épico<br/>é o MVP"]
@@ -59,7 +59,9 @@ A Ideação tem duas partes:
 
 O resultado da Ideação é o **Lean Canvas**, postado como comentário final do Épico. Ele descreve o problema, os clientes e as capacidades, e é agnóstico ao "como": nenhuma ferramenta, arquitetura ou formato.
 
-A **PoC** trata as soluções candidatas como hipóteses. Cada hipótese principal vira um Épico `PoC: <nome>`. Dentro dele há um Experimento principal, que testa a hipótese inteira, e Experimentos de premissa, mais simples, que validam as suposições de que ela depende e a bloqueiam. Os Experimentos levam o papel no início do título: `(principal)`, `(premissa)` para os que bloqueiam a principal, e `(complementar)` para as verificações que não a bloqueiam. Todos têm métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. O resultado é um comentário no Épico, com o veredito da hipótese principal e de cada premissa, e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
+A **PoC** começa desenhando as soluções possíveis, porque o Lean Canvas diz o quê e nunca o como. O agente gera um documento HTML (`projects/<projeto>/solucoes.html`) com as opções, cada uma com origem declarada (equipe, cliente, pesquisa ou proposta do agente), suposições críticas, riscos e eixos de progressão. Depois há uma pausa: o usuário leva o documento à equipe técnica, que discute, corrige e acrescenta propostas suas, e só quando o usuário fecha o conjunto de opções a PoC segue. O documento aprovado é anexado ao primeiro Épico criado a partir dele.
+
+Cada opção escolhida vira uma hipótese principal e um Épico `PoC: <nome>`. Dentro dele, a hipótese é testada em **fatias verticais**: Experimentos ponta a ponta, de 2 a 4, em que a primeira é o caminho mais fino que funciona, cada seguinte acrescenta uma restrição ou cenário e a última é o cenário completo. Cada fatia bloqueia a seguinte, e se uma reprova as demais não rodam. Os Experimentos levam o papel no início do título: `(fatia N)`, `(principal)` para a última fatia, `(premissa)` para incógnitas isoladas que bloqueiam a primeira fatia, e `(complementar)` para as verificações que não bloqueiam a cadeia. Todos têm métrica, critérios de sucesso e de fracasso definidos antes e uma duração limitada. Com várias opções, as fatias usam os mesmos eixos para o resultado ser comparável. O resultado é um comentário no Épico, com o veredito da hipótese principal, de cada premissa e o envelope validado (até onde a solução se sustenta), e a decisão é do usuário. A ideia segue o Lean Startup (hipótese, experimento, aprendizado validado, seguir ou mudar de rumo), com gate leve para não virar burocracia.
 
 ### Desenvolvimento: MVP e features futuras
 
@@ -131,7 +133,7 @@ Estão em `AGENTS.md`, que o agente sempre carrega:
 | Comando | Quando usar |
 |---------|-------------|
 | `/ideation <nome> <descrição curta>` | Começar um projeto, ou continuar uma Ideação em andamento |
-| `/poc` | Depois da Ideação (se a "Próxima fase" for PoC) ou como ponto de entrada, para propor hipóteses de solução, criar um Épico `PoC: <nome>` e registrar o resultado |
+| `/poc` | Depois da Ideação (se a "Próxima fase" for PoC) ou como ponto de entrada, para desenhar as soluções com a equipe técnica, propor hipóteses em fatias, criar um Épico `PoC: <nome>` e registrar o resultado |
 | `/roadmap` | Depois da PoC aprovada, com o Desenvolvimento direto escolhido, ou como ponto de entrada (por exemplo, produto estabelecido), para criar Épicos de desenvolvimento e itens filhos |
 
 Detalhar cards na coluna Elaboration, resolver Pendências e dividir itens grandes não tem skill própria: peça ao agente e ele segue `core/elaboration.md` a partir do Épico pai do card.
@@ -153,7 +155,7 @@ core/                  compartilhado entre as fases, lido sob demanda
   templates/           epic  story  bug  enabler  spike  experiment
 .claude/skills/
   ideation/            SKILL.md e references/ (rules, spike-result, lean-canvas, interview-guide)
-  poc/                 SKILL.md e references/ (rules, poc-result)
+  poc/                 SKILL.md e references/ (rules, solution-design, poc-result)
   roadmap/             SKILL.md e references/ (splitting)
 ```
 

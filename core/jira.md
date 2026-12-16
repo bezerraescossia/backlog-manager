@@ -55,6 +55,10 @@ Labels must be available on every work type used, including Epic. Metadata may o
 
 Comments only record phase results, on the Epic of the phase and its children, in any status: Spike result and Lean Canvas (Ideation), PoC result and decision (PoC). Templates are in the phase's `references/`. A comment is a write like any other and needs a draft and explicit approval. When reading Spikes, read all their comments, since the team may have corrected a result by hand (`.claude/skills/ideation/references/rules.md`, "Manual comments"). The agent never fills a decision field on its own.
 
+## Attachments
+
+The only attachment the agent writes is the approved `solucoes.html` of the PoC (`.claude/skills/poc/references/solution-design.md`), on the first PoC Epic created from it. Other Epics from the same design cite the file name instead. Never attach drafts (status `rascunho` or `em discussão`). The Atlassian MCP has no operation to remove an attachment, so an attachment is permanent: a changed design is attached as a new file (`solucoes-v2.html`), never as a replacement. The upload is `uploadAttachmentToJiraIssue` in two phases (found through `discover`, run with `executeWrite`): phase 1 with the absolute `filePath` returns an upload command to run in the shell and a `fileId`, phase 2 with the `fileId` attaches it. It is its own row of the write plan ("Attach | file > Epic"), after the Epic exists, and needs its own approval. After it, read the issue with `fields: ["attachment"]` to confirm.
+
 ## Reading
 
 Read the item (and its children, status and labels) from Jira every time it matters. Never rely on memory or on an earlier read that may be stale. Reading needs no approval.
@@ -70,6 +74,7 @@ Read the item (and its children, status and labels) from Jira every time it matt
 | 1 | Create | Epic | - | ... | Description, Labels |
 | 2 | Edit | Story | PROJ-3 | ... | before > after (diff) |
 | 3 | Comment | Spike | PROJ-5 | ... | text of the comment |
+| 4 | Attach | Epic | - | PROJ-7 | file name |
 
 4. Wait for explicit approval, row by row. The user may approve, adjust or remove rows. Approval covers only the rows shown and approved: a row that was not explicitly approved is not executed, and approval is never inferred from an instruction about a local file or from the approval of another row. Any change to the plan needs a new approval.
 5. Execute in dependency order: Epic before its children, so the `Parent` exists.
